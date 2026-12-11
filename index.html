@@ -39,6 +39,11 @@ h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
 .btn.ghost{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(255,243,220,.55)}
 .btn small{font-size:14px;font-weight:700;opacity:.75;margin-inline-start:6px}
 .bot[hidden]{display:none}
+.join{display:flex;gap:8px;margin-top:12px}
+.join input{flex:1;min-height:56px;border:0;border-radius:999px;background:rgba(255,243,220,.12);color:var(--cream);text-align:center;font:800 20px Tajawal,sans-serif;user-select:text;-webkit-user-select:text}
+.join input::placeholder{color:rgba(255,243,220,.5);font-weight:700;font-size:16px}
+.join input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.join .btn{width:auto;margin:0;padding:0 26px}
 .links{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:6px;font-size:15px}
 .links span{opacity:.4}
 .link{min-height:44px;padding:0 14px;font-weight:700;opacity:.85}.link:active{opacity:.55}
@@ -85,8 +90,8 @@ h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
   <button class="arrow" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="bot" id="home">
     <button class="btn" id="vsAI">ضد الكمبيوتر</button>
-    <button class="btn ghost" id="vsP">ضد صاحبك <small>بجوال واحد</small></button>
-    <div class="links"><button class="link" id="trainB">التدريب</button></div>
+    <button class="btn ghost" id="vsOn">ضد ناس <small>أونلاين</small></button>
+    <div class="links"><button class="link" id="vsP">لاعبَين بجوال واحد</button><span>·</span><button class="link" id="trainB">التدريب</button></div>
   </div>
   <div class="bot" id="pick" hidden>
     <div class="dots" id="dots"></div>
@@ -112,6 +117,19 @@ h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
     <p>خذ لك تدريب سريع على الشاخص، نعلمك كيف ترمي قبل لا تبارز.</p>
     <button class="btn" id="welGo">ابدأ التدريب</button>
     <div class="links"><button class="link" id="welSkip">تخطّي</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="on" hidden>
+  <div class="in">
+    <h2>ضد ناس أونلاين</h2>
+    <p id="onSt"></p>
+    <div id="onBtns">
+      <button class="btn" id="onFind">دوّر لي خصم</button>
+      <button class="btn ghost" id="onMake">سوّ غرفة لصاحبك</button>
+      <div class="join"><input id="onCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="رقم غرفة صاحبك" aria-label="رقم الغرفة"><button class="btn" id="onJoin">ادخل</button></div>
+    </div>
+    <div class="links"><button class="link" id="onX">إلغاء</button></div>
   </div>
 </div>
 
@@ -211,9 +229,9 @@ addEventListener('resize',resize);resize();
 const show=id=>['menu','end'].forEach(k=>{const el=$(k);el.hidden=k!==id;if(k===id){el.classList.add('fade');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('fade')))}});
 const msg=(b,s,go)=>{$('msg').className=go?'go':'';$('msg').innerHTML=(b?`<b>${b}</b>`:'')+(s?`<span>${s}</span>`:'')};
 const hpUI=()=>{$('ohp').style.width=Math.max(0,S.ohp)+'%';$('php').style.width=Math.max(0,S.hp)+'%'};
-const hud=()=>{$('hud').hidden=false;$('hudMe').hidden=S.game!=='duel';
- $('hudN').textContent=S.game==='duel'?OPP[S.lvl].n:S.game==='train'?'تدريب · الشاخص':`اللاعب ${S.player===1?'الأول':'الثاني'}`;hpUI()};
-const opp=()=>S.game==='duel'?OPP[S.lvl]:S.game==='train'?DUM:Object.assign({},OPP[S.mi],{fakes:1});
+const hud=()=>{$('hud').hidden=false;$('hudMe').hidden=S.game!=='duel'&&S.game!=='online';
+ $('hudN').textContent=S.game==='online'?'خصمك':S.game==='duel'?OPP[S.lvl].n:S.game==='train'?'تدريب · الشاخص':`اللاعب ${S.player===1?'الأول':'الثاني'}`;hpUI()};
+const opp=()=>S.game==='online'?OPP[onSkin]:S.game==='duel'?OPP[S.lvl]:S.game==='train'?DUM:Object.assign({},OPP[S.mi],{fakes:1});
 // scene geometry: GY is the ground line, each rival stands on his own crest
 const GY=()=>Math.min(H*.665,H-250);
 const CH=()=>Math.min(H*.33,W*.85,GY()*.55);
@@ -230,9 +248,10 @@ function startRound(){
  if(S.game==='majlis'&&S.player===1)S.mi=Math.floor(Math.random()*NO);
  hud();lower();
 }
-function lower(){S.st='lower';S.downSince=0;msg('نزّل قوسك',mode==='gyro'?'وجّه الجوال لتحت وخلّه ثابت':'اضغط مطوّل على الشاشة')}
+function lower(){S.st='lower';S.downSince=0;downSent=false;msg('نزّل قوسك',mode==='gyro'?'وجّه الجوال لتحت وخلّه ثابت':'اضغط مطوّل على الشاشة')}
 function beginWait(){
  const tr=S.game==='train';
+ if(S.game==='online'){S.st='wait';S.sigAt=Infinity;S.fakes=[];msg('انتظر الطبل…','لا ترفع قبل الإشارة');return}
  S.st='wait';msg('انتظر الطبل…',tr?(mode==='gyro'?'أول ما تسمعه ارفع الجوال':'أول ما تسمعه ارفع إصبعك'):'لا ترفع قبل الإشارة');
  const now=performance.now(),delay=tr?2600+Math.random()*900:2200+Math.random()*3300;S.sigAt=now+delay;
  S.fakes=[];const o=opp();for(let i=0;i<o.fakes;i++)S.fakes.push(now+600+Math.random()*(delay-900));S.fakes.sort((a,b)=>a-b);
@@ -254,12 +273,13 @@ function shoot(){
  const p=aimPt(),f=fig();whoosh();S.nockUntil=performance.now()+380;
  S.arrows.push({x0:W/2,y0:H+20,x:p.x,y:p.y,t:performance.now()});
  const dx=p.x-f.x,dy=p.y-f.y;
- const head=Math.hypot(dx,dy+f.h*.76)<f.h*.085,body=!head&&Math.abs(dx)<f.h*.13&&dy>-f.h*.68&&dy<-f.h*.03;
+ const head=Math.hypot(dx,dy+f.h*.76)<f.h*.085,body=!head&&Math.abs(dx)<f.h*.13&&dy>-f.h*.68&&dy<-f.h*.03,net=S.game==='online';
+ if(net)wsend({t:'shot',hit:head?'head':body?'body':'miss'});
  setTimeout(()=>{if(S.st!=='aim')return;const now=performance.now();
   if(!head&&!body){S.pops.push({x:p.x,y:p.y,s:'طاش',c:'#fff3dc',t:now});if(S.game==='train')msg('','طاش! قرّب العلامة على الشاخص');return}
-  const d=head?HEAD:BODY;S.ohp-=d;S.hits++;S.flinchT=now;S.aiAt+=250;thud();hpUI();
+  const d=head?HEAD:BODY;if(!net)S.ohp-=d;S.hits++;S.flinchT=now;S.aiAt+=250;thud();hpUI();
   S.stuck.push({x:dx/f.h,y:dy/f.h});S.pops.push({x:p.x,y:p.y,s:(head?'راس! ':'')+'-'+d,c:head?'#ffc861':'#fff3dc',t:now});
-  if(S.ohp<=0){S.oppHit=true;S.st='done';msg('');const t=(now-S.sigT-150)/1000;setTimeout(()=>finish(true,Math.max(.1,t)),800)}
+  if(!net&&S.ohp<=0){S.oppHit=true;S.st='done';msg('');const t=(now-S.sigT-150)/1000;setTimeout(()=>finish(true,Math.max(.1,t)),800)}
   else if(S.game==='train')msg('',head?'راس! كمّل عليه':'زين! كمّل، والراس يوجع أكثر')},150);
 }
 // the rival keeps shooting until one of you drops
@@ -271,10 +291,10 @@ function oppShoot(now){const o=opp(),hit=Math.random()<o.acc;whoosh();
   if(S.hp<=0){S.st='done';S.dead=true;msg('');buzz([60,40,120]);setTimeout(()=>finish(false,null,`صادك ${o.n}`),600)}},230);
 }
 
+const E=(title,time,sub,btn,fn)=>{$('eT').textContent=title;$('eTime').textContent=time;$('eSub').textContent=sub;$('eMain').textContent=btn;$('eMain').onclick=fn;show('end')};
 function finish(win,t,why){
  msg('');$('hud').hidden=true;
  const fmt=x=>x==null?'—':x.toFixed(2)+'ث';
- const E=(title,time,sub,btn,fn)=>{$('eT').textContent=title;$('eTime').textContent=time;$('eSub').textContent=sub;$('eMain').textContent=btn;$('eMain').onclick=fn;show('end')};
  if(S.game==='train'){store.set('trained',true);
   return E('جاهز للمبارزة!',fmt(t),'خصمك يبيله كم سهم مثل الشاخص، بس هو يرمي عليك بعد.','يلا نلعب',renderMenu)}
  if(S.game==='majlis'){
@@ -326,11 +346,57 @@ $('trainB').onclick=()=>go('train');
 $('back').onclick=()=>setSub('home');
 const welcome=v=>{$('wel').hidden=!v;if(!v)store.set('seenWel',true)};
 $('welGo').onclick=()=>{welcome(false);go('train')};$('welSkip').onclick=()=>welcome(false);
-function renderMenu(){$('mute').hidden=false;S.st='menu';S.oppHit=false;S.dead=false;S.inc=[];S.stuck=[];S.pops=[];$('hud').hidden=true;msg('');
+function renderMenu(){if(S.game==='online'){closeWs();S.game='duel';S.sub='home'}$('mute').hidden=false;S.st='menu';S.oppHit=false;S.dead=false;S.inc=[];S.stuck=[];S.pops=[];$('hud').hidden=true;msg('');
  if(S.page>unl())S.page=unl();S.camT=S.page*SP;setSub(S.sub==='pick'&&S.game==='duel'?'pick':'home');show('menu')}
 async function go(game){ac();startWind();S.game=game;S.player=1;S.times=[];
  mode=await initSensors();startRound()}
 $('eMenu').onclick=renderMenu;
+
+/* ---------- online: each player on their own phone ---------- */
+// the server pairs two phones, times the drum and keeps both health bars
+const WS_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?`ws://${location.host}`:'wss://sahm-alsura-online.onrender.com';
+let ws=null,me=0,onSkin=0,downSent=false;
+const wsend=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))};
+const closeWs=()=>{if(ws){const w=ws;ws=null;try{w.close()}catch(e){}}};
+const onStatus=s=>{$('onSt').textContent=s};
+const onBusy=b=>{$('onBtns').hidden=b};
+const onOpen=v=>{$('on').hidden=!v;if(v){onBusy(false);onStatus('كل واحد يلعب من جواله')}};
+function connect(first){
+ closeWs();const w=ws=new WebSocket(WS_URL);
+ setTimeout(()=>{if(ws===w&&w.readyState===0)onStatus('السيرفر يصحى من النوم، انتظر شوي…')},4000);
+ w.onopen=()=>{if(ws===w)wsend(first)};
+ w.onmessage=e=>{if(ws!==w)return;let m;try{m=JSON.parse(e.data)}catch(_){return}onNet(m)};
+ w.onclose=()=>{if(ws!==w)return;ws=null;
+  if(S.game==='online'&&S.st!=='menu'){S.st='done';msg('');$('hud').hidden=true;E('انقطع الاتصال','','تأكد من النت وجرّب مرة ثانية','القائمة',renderMenu)}
+  else{onBusy(false);onStatus('ما قدرنا نشبك. جرّب مرة ثانية')}};
+}
+async function onStart(first){ac();startWind();onBusy(true);onStatus('نشبك على السيرفر…');mode=await initSensors();connect(first)}
+function onNet(m){const now=performance.now();
+ if(m.t==='wait4')onStatus('ندوّر لك خصم…');
+ else if(m.t==='code')onStatus(`رقم غرفتك ${m.code} — عطه صاحبك وانتظره`);
+ else if(m.t==='nocode'){onBusy(false);onStatus('ما فيه غرفة بهالرقم')}
+ else if(m.t==='match'){me=m.you;onSkin=m.skin;S.game='online';$('on').hidden=true;startRound()}
+ else if(m.t==='round')startRound();
+ else if(m.t==='wait'){if(S.st==='lower')beginWait()}
+ else if(m.t==='go'){if(S.st==='wait')signal()}
+ else if(m.t==='shot'){
+  if(m.by===me){S.ohp=m.hp[1-me];hpUI()}
+  else{const hit=m.hit!=='miss';whoosh();S.inc.push({t:now,hit,side:Math.random()<.5?-1:1});
+   setTimeout(()=>{S.hp=m.hp[me];hpUI();if(hit){S.hurtT=performance.now();thud();buzz(80)}},230)}}
+ else if(m.t==='end'){S.st='done';msg('');
+  if(m.why==='ko'){if(m.win)S.oppHit=true;else{S.dead=true;buzz([60,40,120])}}
+  setTimeout(()=>{if(S.game!=='online')return;$('hud').hidden=true;
+   const sub=m.why==='foul'?(m.win?'خصمك رفع قبل الطبل':'فاول! رفعت قبل الطبل'):(m.win?`باقي لك ${Math.max(0,S.hp)}٪ من صحتك`:`باقي له ${Math.max(0,S.ohp)}٪ من صحته`);
+   E(m.win?'فزت!':'خسرت',m.win&&m.time?m.time.toFixed(2)+'ث':'',sub,'جولة ثانية',()=>{wsend({t:'again'});$('eMain').textContent='ننتظر خصمك…'})},m.why==='ko'?900:300)}
+ else if(m.t==='again'){$('eSub').textContent='خصمك يبي جولة ثانية'}
+ else if(m.t==='left'){closeWs();if(S.game!=='online')return;S.st='done';msg('');$('hud').hidden=true;E('خصمك طلع','','دوّر لك خصم ثاني من القائمة','القائمة',renderMenu)}
+}
+$('vsOn').onclick=()=>onOpen(true);
+$('onFind').onclick=()=>onStart({t:'find'});
+$('onMake').onclick=()=>onStart({t:'make'});
+$('onJoin').onclick=()=>{const c=$('onCode').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+ if(c.length!==4){onStatus('اكتب رقم الغرفة، 4 أرقام');return}onStart({t:'join',code:c})};
+$('onX').onclick=()=>{closeWs();onOpen(false)};
 
 /* ---------- input ---------- */
 cv.addEventListener('pointerdown',e=>{ac();startWind();touchHeld=true;tStart={x:e.clientX,y:e.clientY,t:performance.now()};lastPt={x:e.clientX,y:e.clientY};
@@ -407,8 +473,11 @@ function playerBow(p){const bx=W/2,by=H+H*.02,s=Math.min(W,H)*.42;cx.save();cx.t
 
 /* ---------- loop ---------- */
 function tick(){const now=performance.now(),t=now/1000;S.swayT=t;
- if(S.st==='lower'){if(isDown()){if(!S.downSince)S.downSince=now;if(now-S.downSince>800)beginWait()}else S.downSince=0}
- else if(S.st==='wait'){if(isUp()&&(mode==='touch'||ori)){S.game==='train'?early():foul()}else{while(S.fakes.length&&now>=S.fakes[0]){S.fakes.shift();clink()}if(now>=S.sigAt)signal()}}
+ if(S.st==='lower'){if(isDown()){if(!S.downSince)S.downSince=now}else S.downSince=0;
+  const held=!!S.downSince&&now-S.downSince>800;
+  if(S.game!=='online'){if(held)beginWait()}
+  else if(held!==downSent){downSent=held;wsend({t:'down',v:held});if(held)msg('ننتظر خصمك…','خلّ قوسك مرخي');else lower()}}
+ else if(S.st==='wait'){if(isUp()&&(mode==='touch'||ori)){if(S.game==='online'){S.st='hold';wsend({t:'foul'})}else S.game==='train'?early():foul()}else{while(S.fakes.length&&now>=S.fakes[0]){S.fakes.shift();clink()}if(now>=S.sigAt)signal()}}
  else if(S.st==='aim'){
   if(mode==='gyro'&&!S.cal&&ori&&pose().top>.6){const p=pose(),off=(Math.random()<.5?-1:1)*(4+Math.random()*5);S.cal={yaw:p.yaw+off,pitch:p.pitch+(Math.random()*6-3)}}
   if(S.game==='duel'&&now>=S.aiAt)oppShoot(now);
