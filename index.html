@@ -357,7 +357,9 @@ $('eMenu').onclick=renderMenu;
 const WS_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?`ws://${location.host}`:'wss://sahm-alsura-online.onrender.com';
 let ws=null,me=0,onSkin=0,downSent=false;
 const wsend=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))};
-const closeWs=()=>{if(ws){const w=ws;ws=null;try{w.close()}catch(e){}}};
+// say goodbye first: a bare close can take a long time to reach the server
+const closeWs=()=>{if(ws){const w=ws;ws=null;try{if(w.readyState===1)w.send('{"t":"leave"}');w.close()}catch(e){}}};
+addEventListener('pagehide',closeWs);
 const onStatus=s=>{$('onSt').textContent=s};
 const onBusy=b=>{$('onBtns').hidden=b};
 const onOpen=v=>{$('on').hidden=!v;if(v){onBusy(false);onStatus('كل واحد يلعب من جواله')}};

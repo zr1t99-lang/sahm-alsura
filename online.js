@@ -46,7 +46,7 @@ function onData(c,chunk){
  }
 }
 // drop phones that went away without saying so
-setInterval(()=>{for(const c of [...clients]){if(!c.alive){drop(c);continue}c.alive=false;frame(c,9,Buffer.alloc(0))}},25000);
+setInterval(()=>{for(const c of [...clients]){if(!c.alive){drop(c);continue}c.alive=false;frame(c,9,Buffer.alloc(0))}},4000);
 
 /* ---------- matches ---------- */
 let waiting=null;const rooms=new Map();
