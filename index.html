@@ -9,70 +9,75 @@
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, few words, one big moment
-   PICTURE: flat sunset poster — a huge sun sinking behind the rival, layered rose and plum dunes
-   COLOUR and TYPE: dusk purple sky, rose dunes, sun gold; Reem Kufi titles, Tajawal body
-   LAYOUT: title on the sky, rival in front of the sun, name + one gold button at the bottom */
-:root{--cream:#fff3dc;--gold:#ffc861;--ink:#1c0b22;--sheet:#2a1233}
+   PICTURE: a comic-book desert — burnt-orange sky with halftone dots, a pale sun with rays behind the rival, sand dunes with ink lines
+   COLOUR and TYPE: orange sky, sand, cream panels, sun yellow, dark brown ink on everything; Reem Kufi titles, Tajawal body
+   LAYOUT: title on the sky, rival in front of the sun, a caption box and one yellow button at the bottom */
+:root{--cream:#fff1d6;--gold:#ffc23d;--ink:#2b1810;--sheet:#fff1d6;
+ --out:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:#24164a;color:var(--cream);font:17px/1.5 Tajawal,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{height:100%;margin:0;background:#c9471b;color:var(--cream);font:17px/1.5 Tajawal,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));pointer-events:none;transition:opacity .4s;background:linear-gradient(transparent 58%,rgba(20,8,26,.55))}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));pointer-events:none;transition:opacity .4s;background:linear-gradient(transparent 56%,rgba(43,24,16,.5))}
 .ov[hidden]{display:none}.ov.fade{opacity:0}
 #end{justify-content:flex-end}
 .top{text-align:center;margin-top:5vh}
-h1{font:700 clamp(46px,14vw,68px)/1 "Reem Kufi",serif;margin:0;text-shadow:0 2px 24px rgba(255,160,90,.35)}
-.sub{margin:8px 0 0;font-size:14px;opacity:.7}
+h1{font:700 clamp(46px,14vw,68px)/1.15 "Reem Kufi",serif;margin:0;text-shadow:var(--out),0 6px 0 var(--ink)}
+.sub{margin:10px 0 0;font-size:15px;font-weight:700;text-shadow:var(--out)}
 .bot{width:min(400px,100%);text-align:center;pointer-events:auto}
 .dots{display:flex;justify-content:center;gap:7px;margin-bottom:12px}
-.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,243,220,.28);transition:width .25s,background .25s}
-.dots i.won{background:var(--gold)}.dots i.cur{width:26px;background:var(--cream)}
-#card{transition:opacity .18s,transform .18s}#card.swap{opacity:0;transform:translateY(8px)}
-.kick{font-size:13px;opacity:.7;margin:0}
-h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
-.tag{margin:0;font-size:15px;opacity:.85;min-height:1.5em}
-.best{font-size:13px;color:var(--gold);margin:2px 0 0;min-height:1.4em}
-.btn{display:block;width:100%;min-height:56px;margin-top:12px;border-radius:999px;background:var(--gold);color:var(--ink);font:800 22px Tajawal,sans-serif;box-shadow:0 8px 26px rgba(255,150,60,.3);transition:transform .1s}
-.btn:active{transform:scale(.97)}
-.btn[disabled]{background:rgba(255,243,220,.14);color:rgba(255,243,220,.75);box-shadow:none;font-size:17px;cursor:default}
-.btn.ghost{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(255,243,220,.55)}
-.btn small{font-size:14px;font-weight:700;opacity:.75;margin-inline-start:6px}
+.dots i{width:11px;height:11px;border-radius:9px;background:rgba(255,241,214,.45);border:2px solid var(--ink);transition:width .25s,background .25s}
+.dots i.won{background:var(--gold)}.dots i.cur{width:28px;background:var(--cream)}
+#card{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:10px 14px 8px;transition:opacity .18s,transform .18s}#card.swap{opacity:0;transform:translateY(8px)}
+.kick{font-size:13px;font-weight:700;opacity:.65;margin:0}
+h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
+.tag{margin:0;font-size:15px;font-weight:700;min-height:1.5em}
+.best{font-size:13px;font-weight:800;color:#a8431a;margin:2px 0 0;min-height:1.4em}
+#end h2{font-size:40px;text-shadow:var(--out),0 5px 0 var(--ink)}#end .tag{text-shadow:var(--out)}
+.btn{display:block;width:100%;min-height:56px;margin-top:14px;border-radius:16px;background:var(--gold);color:var(--ink);font:800 22px Tajawal,sans-serif;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{background:#d8c29a;color:rgba(43,24,16,.6);box-shadow:none;font-size:17px;cursor:default;transform:none}
+.btn.ghost{background:var(--cream)}
+.btn small{font-size:14px;font-weight:700;opacity:.7;margin-inline-start:6px}
 .bot[hidden]{display:none}
-.join{display:flex;gap:8px;margin-top:12px}
-.join input{flex:1;min-height:56px;border:0;border-radius:999px;background:rgba(255,243,220,.12);color:var(--cream);text-align:center;font:800 20px Tajawal,sans-serif;user-select:text;-webkit-user-select:text}
-.join input::placeholder{color:rgba(255,243,220,.5);font-weight:700;font-size:16px}
+.join{display:flex;gap:8px;margin-top:14px}
+.join input{flex:1;min-height:56px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-align:center;font:800 20px Tajawal,sans-serif;user-select:text;-webkit-user-select:text}
+.join input::placeholder{color:rgba(43,24,16,.5);font-weight:700;font-size:16px}
 .join input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .join .btn{width:auto;margin:0;padding:0 26px}
-.links{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:6px;font-size:15px}
-.links span{opacity:.4}
-.link{min-height:44px;padding:0 14px;font-weight:700;opacity:.85}.link:active{opacity:.55}
-.arrow{position:fixed;top:44%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:rgba(28,11,34,.28);transition:opacity .25s}
-.arrow svg{width:22px;height:22px}.arrow[disabled]{opacity:0;pointer-events:none}.arrow[hidden]{display:none}
+.links{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:8px;font-size:15px}
+.links span{opacity:.7}
+.link{min-height:44px;padding:0 14px;font-weight:800;text-shadow:var(--out)}.link:active{opacity:.6}
+.arrow{position:fixed;top:44%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:var(--cream);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);transition:opacity .25s}
+.arrow svg{width:22px;height:22px;stroke:var(--ink)}.arrow[disabled]{opacity:0;pointer-events:none}.arrow[hidden]{display:none}
 #next{left:10px}#prev{right:10px}
-#mute{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(28,11,34,.3);z-index:3}
-#mute[hidden]{display:none}#mute svg{width:20px;height:20px}
-#hud{position:fixed;top:0;inset-inline:0;display:flex;gap:16px;padding:max(14px,env(safe-area-inset-top)) 18px 0;pointer-events:none;font-weight:800;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#mute{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cream);border:3px solid var(--ink);z-index:3}
+#mute[hidden]{display:none}#mute svg{width:20px;height:20px;stroke:var(--ink)}
+#hud{position:fixed;top:0;inset-inline:0;display:flex;gap:16px;padding:max(14px,env(safe-area-inset-top)) 18px 0;pointer-events:none;font-weight:800;font-size:15px;text-shadow:var(--out)}
 #hud[hidden]{display:none}
 .hp{flex:1}.hp[hidden]{display:none}
-.hpb{height:10px;border-radius:10px;background:rgba(28,11,34,.5);overflow:hidden;margin-top:4px}
-.hpb i{display:block;height:100%;width:100%;border-radius:10px;background:#ff6a55;transition:width .25s}
-.hpb.me i{background:#8be08f}
+.hpb{height:15px;border-radius:8px;background:rgba(43,24,16,.6);border:2.5px solid var(--ink);overflow:hidden;margin-top:4px}
+.hpb i{display:block;height:100%;width:100%;background:#e8452f;transition:width .25s}
+.hpb.me i{background:#7fd35a}
 #msg{position:fixed;inset-inline:0;top:17%;text-align:center;pointer-events:none;padding:0 16px}
-#msg b{display:block;font:700 clamp(40px,12vw,66px)/1.1 "Reem Kufi",serif;text-shadow:0 4px 24px rgba(0,0,0,.45)}
-#msg span{display:block;font-size:17px;margin-top:6px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#msg b{display:block;font:700 clamp(40px,12vw,66px)/1.2 "Reem Kufi",serif;text-shadow:var(--out),0 6px 0 var(--ink)}
+#msg span{display:block;font-size:17px;font-weight:700;margin-top:6px;text-shadow:var(--out)}
 #msg.go b{color:var(--gold);font-size:clamp(70px,22vw,120px)}
-.big{font:800 54px/1 Tajawal,sans-serif;color:var(--gold);margin:6px 0}
-#flash{position:fixed;inset:0;background:#ffd98a;opacity:0;pointer-events:none;transition:opacity .5s}
-.sheet{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,6,20,.55);z-index:5}
+.big{font:800 54px/1.1 Tajawal,sans-serif;color:var(--gold);margin:6px 0;text-shadow:var(--out),0 5px 0 var(--ink)}
+#flash{position:fixed;inset:0;background:#fff1b8;opacity:0;pointer-events:none;transition:opacity .5s}
+.sheet{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(43,24,16,.6);z-index:5}
 .sheet[hidden]{display:none}
-.sheet .in{width:min(440px,100%);background:var(--sheet);border-radius:24px 24px 0 0;padding:24px 22px max(22px,env(safe-area-inset-bottom));animation:up .3s ease-out}
+.sheet .in{width:min(440px,100%);background:var(--sheet);color:var(--ink);border:3px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:24px 22px max(22px,env(safe-area-inset-bottom));animation:up .3s ease-out;text-align:center}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{font-size:28px}
-.sheet .in{text-align:center}.sheet p{margin:6px 0 4px;opacity:.85}
-@media (prefers-reduced-motion:reduce){#flash,#card,.ov{transition:none}.sheet .in{animation:none}}
+.sheet p{margin:6px 0 4px;font-weight:700}
+.sheet .link{text-shadow:none}
+@media (prefers-reduced-motion:reduce){#flash,#card,.ov,.btn{transition:none}.sheet .in{animation:none}}
 @media (max-height:640px){.top{margin-top:2vh}h1{font-size:42px}.sub{display:none}h2{font-size:28px}}
 </style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="rival3d.js"></script>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -85,7 +90,7 @@ h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
 <button id="mute" aria-label="الصوت"></button>
 
 <div class="ov" id="menu">
-  <div class="top"><h1>سهم السرى</h1><p class="sub">مبارزة على الرمل وقت الغروب</p></div>
+  <div class="top"><h1>سهم السرى</h1><p class="sub">مبارزة رماة على رمل الصحراء</p></div>
   <button class="arrow" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="arrow" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="bot" id="home">
@@ -138,6 +143,7 @@ h2{font:700 34px/1.15 "Reem Kufi",serif;margin:2px 0}
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let W=0,H=0,DPR=1,SP=1;
+const INK='#2b1810';
 const store={get(k){try{return JSON.parse(localStorage.getItem('sahm_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('sahm_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- characters (SVG → images; placeholders until the 3D ones) ---------- */
@@ -173,12 +179,12 @@ const OPP=[
 const NO=OPP.length;
 const mkImg=svg=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return i};
 function silhouette(img){const c=document.createElement('canvas');c.width=200;c.height=400;const g=c.getContext('2d');
- const draw=()=>{g.clearRect(0,0,200,400);g.drawImage(img,0,0,200,400);g.globalCompositeOperation='source-in';g.fillStyle='#1a0b22';g.fillRect(0,0,200,400);g.globalCompositeOperation='source-over';c.ready=true};
+ const draw=()=>{g.clearRect(0,0,200,400);g.drawImage(img,0,0,200,400);g.globalCompositeOperation='source-in';g.fillStyle=INK;g.fillRect(0,0,200,400);g.globalCompositeOperation='source-over';c.ready=true};
  if(img.complete&&img.naturalWidth)draw();else img.addEventListener('load',draw);return c}
-OPP.forEach(c=>{c.img={idle:mkImg(charSVG(c,'idle')),draw:mkImg(charSVG(c,'draw'))};c.img.sil=silhouette(c.img.idle)});
+OPP.forEach(c=>{c.img={idle:mkImg(charSVG(c,'idle')),draw:mkImg(charSVG(c,'draw'))};c.img.sil=silhouette(c.img.idle);c.img.silD=silhouette(c.img.draw)});
 // the practice dummy for training: same size and hit areas as a rival, never shoots back
 const dummyImg=mkImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200"><ellipse cx="50" cy="195" rx="24" ry="4" fill="rgba(0,0,0,.35)"/><rect x="47" y="58" width="6" height="136" rx="2" fill="#6b4226"/><rect x="20" y="80" width="60" height="6" rx="3" fill="#6b4226"/><path d="M32 72 Q50 66 68 72 Q73 112 66 152 Q50 158 34 152 Q27 112 32 72Z" fill="#d9b98a"/><path d="M58 71 Q70 112 64 152 L58 154 Q62 112 58 71Z" fill="rgba(0,0,0,.14)"/><circle cx="50" cy="110" r="17" fill="#f3e6c8"/><circle cx="50" cy="110" r="12" fill="#c9302c"/><circle cx="50" cy="110" r="7" fill="#f3e6c8"/><circle cx="50" cy="110" r="3" fill="#c9302c"/><circle cx="50" cy="48" r="13.5" fill="#d9b98a"/><path d="M57 37 Q66 48 57 60 Q61 48 57 37Z" fill="rgba(0,0,0,.14)"/><path d="M43 44l4 4m0-4l-4 4M53 44l4 4m0-4l-4 4" stroke="#5a3a1a" stroke-width="1.4" stroke-linecap="round"/><path d="M45 55 q5 3 10 0" stroke="#5a3a1a" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M38 61 q12 6 24 0" stroke="#8a6a40" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>');
-const DUM={n:'الشاخص',rt:99,fakes:0,img:{idle:dummyImg,draw:dummyImg}};
+const DUM={n:'الشاخص',rt:99,fakes:0,img:{idle:dummyImg,draw:dummyImg}};DUM.img.sil=DUM.img.silD=silhouette(dummyImg);
 
 /* ---------- audio ---------- */
 let AC=null,muted=!!store.get('mute'),windG=null;
@@ -233,10 +239,12 @@ const hud=()=>{$('hud').hidden=false;$('hudMe').hidden=S.game!=='duel'&&S.game!=
  $('hudN').textContent=S.game==='online'?'خصمك':S.game==='duel'?OPP[S.lvl].n:S.game==='train'?'تدريب · الشاخص':`اللاعب ${S.player===1?'الأول':'الثاني'}`;hpUI()};
 const opp=()=>S.game==='online'?OPP[onSkin]:S.game==='duel'?OPP[S.lvl]:S.game==='train'?DUM:Object.assign({},OPP[S.mi],{fakes:1});
 // scene geometry: GY is the ground line, each rival stands on his own crest
-const GY=()=>Math.min(H*.665,H-250);
+const GY=()=>Math.min(H*.665,H-305);
 const CH=()=>Math.min(H*.33,W*.85,GY()*.55);
 const posX=j=>W/2+S.cam-j*SP;
 const groundY=x=>GY()-H*.022*Math.cos(2*Math.PI*(x-W/2-S.cam)/SP);
+// rivals that have a rigged 3D model (the rest are still flat drawings)
+const is3d=o=>o&&o.id==='a'&&window.R3D&&R3D.ready;
 const fig=()=>{const h=CH(),x=posX(S.page);return{x,y:groundY(x)+h*.03,h}};
 
 /* ---------- rounds ---------- */
@@ -261,7 +269,7 @@ function signal(){
  S.st='aim';S.sigT=performance.now();drum();drum(.18);buzz(120);
  $('flash').style.transition='none';$('flash').style.opacity=.55;requestAnimationFrame(()=>{$('flash').style.transition='';$('flash').style.opacity=0});
  msg('ارمِ!','',true);setTimeout(()=>{if(S.st==='aim')msg('',S.game==='train'?tip():'')},650);
- const o=opp();S.aiAt=S.sigT+o.rt*1000*(.9+Math.random()*.2);
+ const o=opp();S.aiAt=S.sigT+o.rt*1000*(.9+Math.random()*.2);S.cyc=S.sigT;S.first=true;
  if(mode==='touch'){const f=fig(),ang=Math.random()*Math.PI*2,r=Math.min(W,H)*.22;S.aimX=f.x+Math.cos(ang)*r;S.aimY=f.y-f.h*.55+Math.sin(ang)*r}
 }
 function foul(){S.st='done';finish(false,null,'فاول! رفعت قبل الطبل')}
@@ -273,19 +281,22 @@ function shoot(){
  const p=aimPt(),f=fig();whoosh();S.nockUntil=performance.now()+380;
  S.arrows.push({x0:W/2,y0:H+20,x:p.x,y:p.y,t:performance.now()});
  const dx=p.x-f.x,dy=p.y-f.y;
- const head=Math.hypot(dx,dy+f.h*.76)<f.h*.085,body=!head&&Math.abs(dx)<f.h*.13&&dy>-f.h*.68&&dy<-f.h*.03,net=S.game==='online';
+ let head,body;const net=S.game==='online';
+ if(is3d(opp())){const hd=R3D.at('Head',.13),hp=R3D.at('Hips'),ty=dy+f.h*.02;
+  head=Math.hypot(dx-hd.x*f.h,ty+hd.y*f.h)<f.h*.085;body=!head&&Math.abs(dx-(hd.x+hp.x)/2*f.h)<f.h*.15&&ty>-(hd.y-.06)*f.h&&ty<-f.h*.01}
+ else{head=Math.hypot(dx,dy+f.h*.76)<f.h*.085;body=!head&&Math.abs(dx)<f.h*.13&&dy>-f.h*.68&&dy<-f.h*.03}
  if(net)wsend({t:'shot',hit:head?'head':body?'body':'miss'});
  setTimeout(()=>{if(S.st!=='aim')return;const now=performance.now();
   if(!head&&!body){S.pops.push({x:p.x,y:p.y,s:'طاش',c:'#fff3dc',t:now});if(S.game==='train')msg('','طاش! قرّب العلامة على الشاخص');return}
   const d=head?HEAD:BODY;if(!net)S.ohp-=d;S.hits++;S.flinchT=now;S.aiAt+=250;thud();hpUI();
-  S.stuck.push({x:dx/f.h,y:dy/f.h});S.pops.push({x:p.x,y:p.y,s:(head?'راس! ':'')+'-'+d,c:head?'#ffc861':'#fff3dc',t:now});
+  const hp0=is3d(opp())?R3D.at('Hips'):{x:0,y:0};S.stuck.push({x:dx/f.h,y:dy/f.h,hx:hp0.x,hy:hp0.y});S.pops.push({x:p.x,y:p.y,s:(head?'راس! ':'')+'-'+d,c:head?'#ffc861':'#fff3dc',t:now});
   if(!net&&S.ohp<=0){S.oppHit=true;S.st='done';msg('');const t=(now-S.sigT-150)/1000;setTimeout(()=>finish(true,Math.max(.1,t)),800)}
   else if(S.game==='train')msg('',head?'راس! كمّل عليه':'زين! كمّل، والراس يوجع أكثر')},150);
 }
 // the rival keeps shooting until one of you drops
 function oppShoot(now){const o=opp(),hit=Math.random()<o.acc;whoosh();
  S.inc.push({t:now,hit,side:Math.random()<.5?-1:1});
- S.aiAt=now+o.iv*1000*(.85+Math.random()*.3);
+ S.aiAt=now+o.iv*1000*(.85+Math.random()*.3);S.cyc=now;S.first=false;
  setTimeout(()=>{if(S.st!=='aim'||!hit)return;
   S.hp-=o.dmg;S.hurtT=performance.now();thud();buzz(80);hpUI();
   if(S.hp<=0){S.st='done';S.dead=true;msg('');buzz([60,40,120]);setTimeout(()=>finish(false,null,`صادك ${o.n}`),600)}},230);
@@ -415,63 +426,95 @@ const up=e=>{
  if(mode==='touch'&&S.st==='aim'&&tStart){const d=Math.hypot(e.clientX-tStart.x,e.clientY-tStart.y),dt=performance.now()-tStart.t;if(d<12&&dt<260)shoot()}tStart=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
-/* ---------- scene: flat sunset ---------- */
+/* ---------- scene: comic desert ---------- */
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const mod=(a,b)=>((a%b)+b)%b;
-const STARS=Array.from({length:60},(_,i)=>({x:rnd(i),y:rnd(i+500)*.3,r:rnd(i+900)+.4,p:rnd(i+77)*6}));
 const STREAK=Array.from({length:26},(_,i)=>({x:rnd(i+40),y:rnd(i+90),l:12+rnd(i+130)*30,v:.6+rnd(i+170)*.8}));
-let lastT=0;
-function dune(lift,amp,k,f,col,seed){const base=GY()-lift;cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);
- for(let x=0;x<=W+8;x+=8){const w=x-W/2-S.cam*f;cx.lineTo(x,base+Math.sin(w*k+seed)*amp+Math.sin(w*k*2.7+seed*1.3)*amp*.35)}
- cx.lineTo(W,H);cx.fill()}
-function tuft(x,y,s,t){cx.fillStyle='#160a1c';for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.34;cx.beginPath();cx.moveTo(x-2,y);
+const MARK=Array.from({length:38},(_,i)=>({x:rnd(i+300),y:rnd(i+340),s:.7+rnd(i+380)*.8,k:i%4}));
+let lastT=0,skyC=null;
+// the sky never changes, so it is painted once: orange wash with halftone dots thinning out toward the horizon
+function bakeSky(){skyC=document.createElement('canvas');skyC.width=cv.width;skyC.height=cv.height;const g=skyC.getContext('2d');g.scale(DPR,DPR);
+ const sky=g.createLinearGradient(0,0,0,GY());sky.addColorStop(0,'#c2401a');sky.addColorStop(.36,'#e87424');sky.addColorStop(.78,'#ffae4a');sky.addColorStop(1,'#ffdc8f');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ g.fillStyle='#7d210c';const st=12,span=H*.46;for(let y=0,r=0;y<span;y+=st*.866,r++)for(let x=(r%2)*st/2;x<W+st;x+=st){const k=1-y/span;g.globalAlpha=.3*k;g.beginPath();g.arc(x,y,st*.36*k,0,7);g.fill()}g.globalAlpha=1}
+// a line of hills: flat colour, a lighter band under the crest, then the ink line
+function dune(lift,amp,k,f,col,hi,seed){const base=GY()-lift,Y=x=>{const w=x-W/2-S.cam*f;return base+Math.sin(w*k+seed)*amp+Math.sin(w*k*2.7+seed*1.3)*amp*.35};
+ cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W+8;x+=8)cx.lineTo(x,Y(x));cx.lineTo(W,H);cx.fill();
+ cx.strokeStyle=hi;cx.lineWidth=5;cx.beginPath();for(let x=0;x<=W+8;x+=8){x?cx.lineTo(x,Y(x)+5.5):cx.moveTo(x,Y(x)+5.5)}cx.stroke();
+ cx.strokeStyle=INK;cx.lineWidth=3;cx.beginPath();for(let x=0;x<=W+8;x+=8){x?cx.lineTo(x,Y(x)):cx.moveTo(x,Y(x))}cx.stroke()}
+// flat-topped rocks on the horizon, lit from the left
+function butte(x,b,w,h){const P=[[-.62,0],[-.5,-.45],[-.42,-.5],[-.36,-1],[.3,-1],[.36,-.62],[.5,-.55],[.6,0]];
+ cx.fillStyle='#b4501f';cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(x+p[0]*w,b+p[1]*h):cx.moveTo(x+p[0]*w,b+p[1]*h));cx.fill();
+ cx.fillStyle='#8a3814';cx.beginPath();cx.moveTo(x+w*.06,b-h);cx.lineTo(x+w*.3,b-h);cx.lineTo(x+w*.36,b-h*.62);cx.lineTo(x+w*.5,b-h*.55);cx.lineTo(x+w*.6,b);cx.lineTo(x+w*.16,b);cx.fill();
+ cx.strokeStyle=INK;cx.lineWidth=3;cx.lineJoin='round';cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(x+p[0]*w,b+p[1]*h):cx.moveTo(x+p[0]*w,b+p[1]*h));cx.stroke()}
+const PUFF=[[-1.5,.1,.62],[-.7,-.28,.82],[.25,-.42,.95],[1.15,-.1,.72],[1.9,.16,.5]];
+function cloud(x,y,s){cx.save();cx.beginPath();cx.rect(x-3*s,y-2*s,6*s,2.55*s+3);cx.clip();
+ const puffs=()=>{cx.beginPath();for(const b of PUFF){cx.moveTo(x+(b[0]+b[2])*s,y+b[1]*s);cx.arc(x+b[0]*s,y+b[1]*s,b[2]*s,0,7)}};
+ cx.strokeStyle=INK;cx.lineWidth=6;puffs();cx.stroke();cx.fillStyle=INK;cx.fillRect(x-2*s,y+.55*s-3,4.4*s,6);
+ cx.fillStyle='#fff1d6';puffs();cx.fill();cx.fillRect(x-1.6*s,y,3.6*s,.55*s);cx.fillStyle='#f6cf96';cx.fillRect(x-1.5*s,y+.3*s,3.3*s,.25*s);cx.restore()}
+function tuft(x,y,s,t){cx.fillStyle=INK;for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.34;cx.beginPath();cx.moveTo(x-2,y);
  cx.quadraticCurveTo(x+Math.cos(a)*s*.5,y+Math.sin(a)*s*.6,x+Math.cos(a)*s+Math.sin(t*1.8+i)*2,y+Math.sin(a)*s);cx.lineTo(x+2,y);cx.fill()}}
 function scene(t,dt){
  const G=GY();
- const sky=cx.createLinearGradient(0,0,0,G-H*.08);sky.addColorStop(0,'#24164a');sky.addColorStop(.42,'#5b2b66');sky.addColorStop(.78,'#c44f69');sky.addColorStop(1,'#ff9b5c');
- cx.fillStyle=sky;cx.fillRect(0,0,W,H);
- cx.fillStyle='#fff3dc';for(const s of STARS){const x=mod(s.x*W*1.4+S.cam*.02,W*1.4)-W*.2;cx.globalAlpha=(.25+.35*Math.sin(t*1.2+s.p*3))*(1-s.y/.3);cx.fillRect(x,s.y*H,s.r,s.r)}cx.globalAlpha=1;
- // the sun sits behind whoever is selected
- const sx=W/2+(S.cam-S.camT)*.08,sy=G-H*.17,sr=Math.min(W*.34,H*.19);
- const glow=cx.createRadialGradient(sx,sy,sr*.7,sx,sy,sr*3.2);glow.addColorStop(0,'rgba(255,190,110,.38)');glow.addColorStop(1,'rgba(255,150,100,0)');cx.fillStyle=glow;cx.fillRect(0,0,W,H);
- const disc=cx.createLinearGradient(0,sy-sr,0,sy+sr);disc.addColorStop(0,'#fff1b8');disc.addColorStop(.55,'#ffb85a');disc.addColorStop(1,'#ff7a45');
- cx.fillStyle=disc;cx.beginPath();cx.arc(sx,sy,sr*(1+Math.sin(t*.8)*.006),0,7);cx.fill();
+ if(!skyC||skyC.width!==cv.width||skyC.height!==cv.height)bakeSky();
+ cx.drawImage(skyC,0,0,W,H);
+ // the sun sits behind whoever is selected, with slow comic rays
+ const sx=W/2+(S.cam-S.camT)*.08,sy=G-H*.17,sr=Math.min(W*.34,H*.19),RL=Math.hypot(W,H);
+ cx.save();cx.translate(sx,sy);cx.rotate(t*.025);cx.fillStyle='rgba(255,238,170,.2)';
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2,b=a+Math.PI/12*.85;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(a)*RL,Math.sin(a)*RL);cx.lineTo(Math.cos(b)*RL,Math.sin(b)*RL);cx.fill()}cx.restore();
+ cx.fillStyle='#ffe08a';cx.beginPath();cx.arc(sx,sy,sr,0,7);cx.fill();
+ cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(sx-sr*.07,sy-sr*.07,sr*.8,0,7);cx.fill();
+ cx.strokeStyle=INK;cx.lineWidth=3.5;cx.beginPath();cx.arc(sx,sy,sr,0,7);cx.stroke();
+ for(let i=0;i<3;i++){const s=Math.min(W,520)*(.05-i*.009),x=mod(t*(5+i*2)+i*W*.6+S.cam*.05,W+s*9)-s*4.5;cloud(x,H*[.27,.4,.33][i],s)}
  // birds drifting across
- cx.strokeStyle='rgba(42,18,52,.75)';cx.lineWidth=2;cx.lineCap='round';
+ cx.strokeStyle=INK;cx.lineWidth=2.5;cx.lineCap='round';
  for(let i=0;i<3;i++){const bx=mod(-t*(16+i*5)+i*W*.45+S.cam*.1,W+160)-80,by=H*(.13+i*.055)+Math.sin(t*.7+i*2)*8,fl=Math.sin(t*(5+i)+i)*.9,s=7-i;
   cx.beginPath();cx.moveTo(bx-s*1.3,by-s*.5*fl);cx.quadraticCurveTo(bx-s*.5,by-s*.2,bx,by+1);cx.quadraticCurveTo(bx+s*.5,by-s*.2,bx+s*1.3,by-s*.5*fl);cx.stroke()}
- dune(H*.12,H*.016,.0052,.12,'#df6f62',1);
- dune(H*.085,H*.022,.0045,.3,'#ad475c',2.2);
- dune(H*.05,H*.02,.004,.55,'#77325a',3.4);
+ for(let i=0;i<8;i++){const x=W/2+(i-2.5)*W*.62+(rnd(i+7)-.5)*W*.16+S.cam*.08,w=W*(.2+.14*rnd(i+17));if(x<-w||x>W+w)continue;butte(x,G-H*.085,w,H*(.05+.05*rnd(i+27)))}
+ dune(H*.1,H*.014,.0052,.12,'#d9732c','#ea9548',1);
+ dune(H*.07,H*.02,.0045,.3,'#e48f3f','#f4b565',2.2);
+ dune(H*.04,H*.02,.004,.55,'#eda551','#fbcd86',3.4);
  // the ground the rivals stand on
- const gg=cx.createLinearGradient(0,G-H*.03,0,H);gg.addColorStop(0,'#58284f');gg.addColorStop(.5,'#341739');gg.addColorStop(1,'#1d0d24');
+ const gg=cx.createLinearGradient(0,G-H*.03,0,H);gg.addColorStop(0,'#f8c47c');gg.addColorStop(.45,'#e39c52');gg.addColorStop(1,'#b3622a');
  cx.fillStyle=gg;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W+6;x+=6)cx.lineTo(x,groundY(x));cx.lineTo(W,H);cx.fill();
- cx.strokeStyle='rgba(255,190,140,.35)';cx.lineWidth=1.5;cx.beginPath();for(let x=0;x<=W+6;x+=6){x?cx.lineTo(x,groundY(x)):cx.moveTo(x,groundY(x))}cx.stroke();
+ cx.strokeStyle=INK;cx.lineWidth=3.5;cx.beginPath();for(let x=0;x<=W+6;x+=6){x?cx.lineTo(x,groundY(x)):cx.moveTo(x,groundY(x))}cx.stroke();
+ // ink marks on the sand: ripples and pebbles, bigger toward the front
+ cx.strokeStyle='rgba(43,24,16,.5)';cx.lineCap='round';
+ for(const m of MARK){const x=mod(m.x*W*2+S.cam,W*2)-W*.5;if(x<-40||x>W+40)continue;const y=G+H*.045+m.y*(H-G-H*.045),s=(7+m.y*16)*m.s;cx.lineWidth=1.5+m.y*1.5;cx.beginPath();
+  if(m.k===2){cx.ellipse(x,y,s*.3,s*.18,0,0,7)}else{cx.moveTo(x-s,y);cx.quadraticCurveTo(x,y+s*.3,x+s,y);if(m.k===3){cx.moveTo(x-s*.5,y+s*.45);cx.quadraticCurveTo(x+s*.2,y+s*.68,x+s*.8,y+s*.45)}}cx.stroke()}
  drawChars(t);
  // wind-blown sand
- cx.strokeStyle='#ffd9b0';cx.lineWidth=1;
- for(const s of STREAK){s.x-=dt*.08*s.v;if(s.x<-.15)s.x=1.15;const x=mod(s.x*W+S.cam*.4,W*1.3)-W*.15,y=G-H*.06+s.y*(H-G+H*.06);cx.globalAlpha=.12+.18*s.v;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+s.l,y);cx.stroke()}cx.globalAlpha=1;
- // a few dark tufts in front, moving faster than everything
+ cx.strokeStyle='#fff1d6';cx.lineWidth=1.5;
+ for(const s of STREAK){s.x-=dt*.08*s.v;if(s.x<-.15)s.x=1.15;const x=mod(s.x*W+S.cam*.4,W*1.3)-W*.15,y=G-H*.06+s.y*(H-G+H*.06);cx.globalAlpha=.25+.3*s.v;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+s.l,y);cx.stroke()}cx.globalAlpha=1;
+ // a few dry tufts in front, moving faster than everything
  for(let i=-1;i<NO*2+1;i++){const x=W/2+S.cam*1.3-i*SP*.7+((i*53)%40)-SP*.35;if(x<-60||x>W+60)continue;tuft(x,H+4,Math.min(W,560)*.06,t)}
- const vg=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.4,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(12,4,18,.45)');cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
+ const vg=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.4,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(60,20,6,0)');vg.addColorStop(1,'rgba(60,20,6,.42)');cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
 function drawChars(t){const lineup=S.st==='menu'||S.st==='pan',now=performance.now();
  for(let j=0;j<NO;j++){if(!lineup&&j!==S.page)continue;
   let o=OPP[j],pose='idle',sil=lineup&&j>unl();
   if(!lineup){o=opp();pose=(S.st==='aim'||S.dead)?'draw':'idle'}
   const x=posX(j),h=CH(),w=h*.5;if(x<-w||x>W+w)continue;const y=groundY(x)+h*.03;
+  const d3=!sil&&is3d(o);let hp={x:0,y:0};
+  if(d3){R3D.update({mode:!lineup&&S.oppHit?'down':!lineup&&S.st==='aim'?'aim':'idle',now,cyc:S.cyc||0,shotAt:S.game==='duel'?S.aiAt:0,first:!!S.first,flinchT:lineup?-1e9:S.flinchT});hp=R3D.at('Hips');
+   cx.fillStyle='rgba(28,11,34,.3)';cx.beginPath();cx.ellipse(x+hp.x*h,y-h*.012,h*.2,h*.03,0,0,7);cx.fill();
+   R3D.draw(cx,x,y-h*.02,h,DPR)}
   cx.save();cx.translate(x,y);
-  if(!lineup){if(S.oppHit)cx.rotate(Math.min(1.4,(t-S.hitT)*4));else{const k=(now-S.flinchT)/220;if(k<1)cx.rotate(Math.sin(k*Math.PI)*.09)}}
-  cx.scale(1,1+Math.sin(t*2.2+j)*.008);
-  const im=sil?o.img.sil:o.img[pose];if(sil?im.ready:(im.complete&&im.naturalWidth))cx.drawImage(im,-w/2,-h,w,h);
+  if(!lineup&&!d3){if(S.oppHit)cx.rotate(Math.min(1.4,(t-S.hitT)*4));else{const k=(now-S.flinchT)/220;if(k<1)cx.rotate(Math.sin(k*Math.PI)*.09)}}
+  if(!d3)cx.scale(1,1+Math.sin(t*2.2+j)*.008);
+  const im=sil?o.img.sil:o.img[pose];
+  if(!d3&&(sil?im.ready:(im.complete&&im.naturalWidth))){
+   // ink line round the flat rivals: their own silhouette, nudged eight ways
+   const so=o.img[pose==='draw'?'silD':'sil'],e=Math.max(1.5,h*.009);if(!sil&&so&&so.ready)for(let a=0;a<8;a++)cx.drawImage(so,-w/2+Math.cos(a*Math.PI/4)*e,-h+Math.sin(a*Math.PI/4)*e,w,h);
+   cx.drawImage(im,-w/2,-h,w,h)}
   // arrows that landed stay stuck in him
-  if(!lineup)for(const a of S.stuck){const ax=a.x*h,ay=a.y*h;cx.strokeStyle='#fff3dc';cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+h*.03,ay+h*.07);cx.stroke();
+  if(!lineup&&!(d3&&S.oppHit))for(const a of S.stuck){const ax=(a.x+(d3?hp.x-a.hx:0))*h,ay=(a.y-(d3?hp.y-a.hy:0))*h;cx.strokeStyle='#fff3dc';cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+h*.03,ay+h*.07);cx.stroke();
    cx.fillStyle='#d8433a';cx.beginPath();cx.moveTo(ax+h*.03,ay+h*.07);cx.lineTo(ax+h*.012,ay+h*.1);cx.lineTo(ax+h*.058,ay+h*.095);cx.fill()}
   cx.restore();
-  if(sil){cx.fillStyle='rgba(255,243,220,.75)';cx.font=`800 ${Math.round(h*.12)}px Tajawal`;cx.textAlign='center';cx.fillText('؟',x,y-h*1.03)}}}
+  if(sil){cx.fillStyle='#fff1d6';cx.font=`800 ${Math.round(h*.13)}px Tajawal`;cx.textAlign='center';cx.fillText('؟',x,y-h*.52)}}}
 function playerBow(p){const bx=W/2,by=H+H*.02,s=Math.min(W,H)*.42;cx.save();cx.translate(bx+(p.x-W/2)*.08,by);
- cx.strokeStyle='#5a2d1a';cx.lineWidth=12;cx.lineCap='round';cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
+ cx.lineCap='round';cx.strokeStyle=INK;cx.lineWidth=19;cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
+ cx.strokeStyle='#8a4a22';cx.lineWidth=12;cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
  cx.strokeStyle='rgba(255,243,220,.8)';cx.lineWidth=2;cx.beginPath();const a1=Math.PI*1.15,a2=Math.PI*1.85;cx.moveTo(Math.cos(a1)*s*.55,-s*.25+Math.sin(a1)*s*.55);cx.lineTo(0,-s*.02);cx.lineTo(Math.cos(a2)*s*.55,-s*.25+Math.sin(a2)*s*.55);cx.stroke();
- cx.fillStyle='#b9805a';cx.beginPath();cx.ellipse(0,-s*.78,s*.07,s*.09,0,0,7);cx.fill();cx.restore()}
+ cx.fillStyle='#e3a06c';cx.strokeStyle=INK;cx.lineWidth=3;cx.beginPath();cx.ellipse(0,-s*.78,s*.07,s*.09,0,0,7);cx.fill();cx.stroke();cx.restore()}
 
 /* ---------- loop ---------- */
 function tick(){const now=performance.now(),t=now/1000;S.swayT=t;
@@ -491,21 +534,21 @@ function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t
  if(windG)windG.gain.value=S.st==='menu'?.05:.025;
  scene(t,dt);
  const f=fig(),oy=f.y-f.h*.6;
- for(const a of S.arrows){const k=Math.min(1,(now-a.t)/150),x=a.x0+(a.x-a.x0)*k,y=a.y0+(a.y-a.y0)*k;if(k>=1&&now-a.t>260)continue;cx.strokeStyle='#fff3dc';cx.lineWidth=3;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(a.x0-a.x)*.08,y+(a.y0-a.y)*.08);cx.stroke()}
+ for(const a of S.arrows){const k=Math.min(1,(now-a.t)/150),x=a.x0+(a.x-a.x0)*k,y=a.y0+(a.y-a.y0)*k;if(k>=1&&now-a.t>260)continue;for(const[c,w]of[[INK,7],['#fff1d6',3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(a.x0-a.x)*.08,y+(a.y0-a.y)*.08);cx.stroke()}}
  // the rival's arrows: a hit comes straight at you, a miss flies past
  S.inc=S.inc.filter(a=>now-a.t<330);cx.lineCap='round';
  for(const a of S.inc){const k=Math.min(1,(now-a.t)/230),tx=a.hit?W/2:W/2+a.side*W*.75,ty=a.hit?H*.74:H*.5,x=f.x+(tx-f.x)*k,y=oy+(ty-oy)*k;
-  cx.strokeStyle='#fff3dc';cx.lineWidth=2+k*9;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-(tx-f.x)*.07,y-(ty-oy)*.07);cx.stroke()}
+  for(const[c,w]of[[INK,6+k*11],['#fff1d6',2+k*9]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-(tx-f.x)*.07,y-(ty-oy)*.07);cx.stroke()}}
  if(S.dead){cx.fillStyle='rgba(200,40,50,.38)';cx.fillRect(0,0,W,H)}
  else{const k=(now-S.hurtT)/380;if(k<1){cx.fillStyle=`rgba(225,50,55,${.42*(1-k)})`;cx.fillRect(0,0,W,H)}}
  cx.textAlign='center';
  if(S.st==='aim'||(S.st==='done'&&!S.dead)){const p=aimPt();
-  if(p.x>-50){playerBow(p);cx.strokeStyle=now<S.nockUntil?'rgba(255,243,220,.4)':'#ffc861';cx.lineWidth=2.5;cx.beginPath();cx.arc(p.x,p.y,18,0,7);cx.moveTo(p.x-28,p.y);cx.lineTo(p.x-8,p.y);cx.moveTo(p.x+8,p.y);cx.lineTo(p.x+28,p.y);cx.moveTo(p.x,p.y-28);cx.lineTo(p.x,p.y-8);cx.moveTo(p.x,p.y+8);cx.lineTo(p.x,p.y+28);cx.stroke();cx.fillStyle='#ff7a45';cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill()}
-  else if(S.st==='aim'){cx.fillStyle='#fff3dc';cx.font='700 22px Tajawal';cx.fillText('ارفع الجوال!',W/2,H*.82)}}
+  if(p.x>-50){playerBow(p);cx.lineCap='round';for(const[c,w]of[[INK,7],[now<S.nockUntil?'#c9b79a':'#ffc23d',3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.arc(p.x,p.y,18,0,7);cx.moveTo(p.x-28,p.y);cx.lineTo(p.x-8,p.y);cx.moveTo(p.x+8,p.y);cx.lineTo(p.x+28,p.y);cx.moveTo(p.x,p.y-28);cx.lineTo(p.x,p.y-8);cx.moveTo(p.x,p.y+8);cx.lineTo(p.x,p.y+28);cx.stroke()}cx.fillStyle='#e8452f';cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill()}
+  else if(S.st==='aim'){cx.font='800 22px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText('ارفع الجوال!',W/2+Math.cos(a*Math.PI/4)*2,H*.82+Math.sin(a*Math.PI/4)*2);cx.fillStyle='#fff1d6';cx.fillText('ارفع الجوال!',W/2,H*.82)}}
  // damage numbers float up from where the arrow landed
  S.pops=S.pops.filter(p=>now-p.t<850);
- for(const p of S.pops){const k=(now-p.t)/850;cx.globalAlpha=1-k*k;cx.fillStyle=p.c;cx.font='800 24px Tajawal';cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=6;cx.fillText(p.s,p.x,p.y-30-k*34)}cx.globalAlpha=1;cx.shadowBlur=0;
- if(S.st==='lower'||S.st==='wait'){const ok=isDown();cx.fillStyle=ok?'rgba(255,200,97,.95)':'rgba(255,243,220,.4)';cx.font='700 16px Tajawal';cx.fillText(ok?'القوس مرخي ✓':'…',W/2,H*.86)}
+ for(const p of S.pops){const k=(now-p.t)/850;cx.globalAlpha=1-k*k;cx.font='800 26px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(p.s,p.x+Math.cos(a*Math.PI/4)*2.5,p.y-30-k*34+Math.sin(a*Math.PI/4)*2.5);cx.fillStyle=p.c;cx.fillText(p.s,p.x,p.y-30-k*34)}cx.globalAlpha=1;
+ if(S.st==='lower'||S.st==='wait'){const ok=isDown();const tx=ok?'القوس مرخي ✓':'…';cx.font='800 17px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(tx,W/2+Math.cos(a*Math.PI/4)*2,H*.86+Math.sin(a*Math.PI/4)*2);cx.fillStyle=ok?'#ffc23d':'#fff1d6';cx.fillText(tx,W/2,H*.86)}
  requestAnimationFrame(frame)}
 S.page=unl();renderMenu();S.cam=S.camT;
 if(!store.get('trained')&&!store.get('seenWel'))welcome(true);
