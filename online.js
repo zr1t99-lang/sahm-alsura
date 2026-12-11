@@ -22,7 +22,7 @@ server.on('upgrade',(req,sock)=>{
  sock.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+acc+'\r\n\r\n');
  sock.setNoDelay(true);
  const c={sock,buf:Buffer.alloc(0),alive:true,g:null,i:0,code:null};clients.add(c);
- sock.on('data',d=>onData(c,d));sock.on('close',()=>drop(c));sock.on('error',()=>drop(c));
+ sock.on('data',d=>onData(c,d));sock.on('close',()=>drop(c));sock.on('end',()=>drop(c));sock.on('error',()=>drop(c));
 });
 function frame(c,op,data){if(c.sock.destroyed)return;const n=data.length;
  const h=n<126?Buffer.from([128|op,n]):Buffer.from([128|op,126,n>>8,n&255]);
