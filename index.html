@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>سهم السرى</title>
 <meta name="claude:search" content="سهم السرى: لعبة مبارزة رماية بالقوس في الصحراء وقت الغروب. تنزّل جوالك كأن القوس مرخي، تنتظر ضربة الطبل، ثم ترفع الجوال وتصوّب بالجيروسكوب. A quick-draw archery duel game at desert sunset with gyroscope aiming, five rivals and a pass-the-phone mode.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#c9471b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="سهم السرى">
+<meta property="og:description" content="مبارزة رماة على رمل الصحراء. اهزم الخمسة، أو تحدّ صاحبك أونلاين.">
+<meta property="og:image" content="icons/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +50,7 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
 .btn[disabled]{background:#d8c29a;color:rgba(43,24,16,.6);box-shadow:none;font-size:17px;cursor:default;transform:none}
 .btn.ghost{background:var(--cream)}
 .btn small{font-size:14px;font-weight:700;opacity:.7;margin-inline-start:6px}
-.bot[hidden]{display:none}
+.bot[hidden],.btn[hidden]{display:none}
 .join{display:flex;gap:8px;margin-top:14px}
 .join input{flex:1;min-height:56px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-align:center;font:800 20px Tajawal,sans-serif;user-select:text;-webkit-user-select:text}
 .join input::placeholder{color:rgba(43,24,16,.5);font-weight:700;font-size:16px}
@@ -73,6 +83,45 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
 .sheet h2{font-size:28px}
 .sheet p{margin:6px 0 4px;font-weight:700}
 .sheet .link{text-shadow:none}
+/* wallet, shop, ads */
+.coin{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff3b0,#ffc23d 52%,#d4860f);border:2px solid var(--ink);vertical-align:-.18em;box-sizing:border-box}
+.gem{display:inline-block;width:.78em;height:.78em;margin:0 .1em;transform:rotate(45deg);background:linear-gradient(135deg,#d8f7ff,#45bfe9 60%,#1d7fb4);border:2px solid var(--ink);vertical-align:-.08em;box-sizing:border-box}
+#wallet{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px;z-index:4}
+#wallet[hidden]{display:none}
+.pill{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:800 16px Tajawal,sans-serif}
+.pill .plus{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#7fd35a;border:2px solid var(--ink);font-size:15px;line-height:1;margin-inline-start:2px}
+.pill.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.18)}}
+.stake{margin:6px 0 0;font-size:14px;font-weight:800}
+.stake b{color:#a8431a}
+.gain{font:800 24px Tajawal,sans-serif;margin:2px 0 0;text-shadow:var(--out)}
+.gain.lost{color:#ffd0c4}.gain[hidden]{display:none}
+#hudPot{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 40px);inset-inline:0;text-align:center;pointer-events:none;font-weight:800;font-size:14px;text-shadow:var(--out)}
+#hudPot[hidden]{display:none}
+.sheet .in{max-height:88vh;overflow:auto}
+.sheet h3{font:700 20px "Reem Kufi",serif;margin:16px 0 4px}
+.shopwal{display:flex;justify-content:center;gap:18px;font-size:20px;font-weight:800;margin:8px 0 2px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:2px dashed rgba(43,24,16,.25);text-align:start}
+.item .sw{width:44px;height:10px;border-radius:6px;border:2.5px solid var(--ink);flex:none}
+.item span{flex:1;font-weight:800}
+.mini{min-height:40px;padding:0 14px;border-radius:12px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:800 15px Tajawal,sans-serif}
+.mini:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.mini.on{background:#7fd35a}.mini.wear{background:var(--cream)}
+.mini[disabled]{background:#d8c29a;color:rgba(43,24,16,.55);box-shadow:none}
+.mini.on[disabled]{background:#7fd35a;color:var(--ink)}
+.note{color:#a8431a;font-weight:800!important}
+.sheet .big{text-shadow:none;color:#d4860f}
+#ad{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(43,24,16,.92)}
+#ad[hidden]{display:none}
+.adbox{position:relative;width:min(380px,100%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:16px 16px 18px;text-align:center}
+.adtag{position:absolute;top:10px;inset-inline-start:12px;margin:0;padding:0 8px;border-radius:6px;background:var(--ink);color:var(--cream);font-size:12px;font-weight:800}
+.adart{height:190px;margin:22px 0 12px;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 50% 78%,#fff3c4 0 22%,#ffe08a 22% 30%,transparent 30%),repeating-conic-gradient(from 0deg at 50% 78%,#f08a2c 0 12deg,#e8741f 12deg 24deg)}
+.adart b{font:700 30px/1.2 "Reem Kufi",serif;color:var(--cream);text-shadow:var(--out),0 4px 0 var(--ink);padding:0 10px}
+.adbox h2{font-size:24px}.adbox p{margin:4px 0;font-weight:700}
+#adCount{font-weight:800;opacity:.7;margin-top:10px}
+#adX[hidden],#adSkip[hidden]{display:none}
+.adbox .link{text-shadow:none;opacity:.7}
 @media (prefers-reduced-motion:reduce){#flash,#card,.ov,.btn{transition:none}.sheet .in{animation:none}}
 @media (max-height:640px){.top{margin-top:2vh}h1{font-size:42px}.sub{display:none}h2{font-size:28px}}
 </style>
@@ -86,7 +135,9 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
   <div class="hp"><span id="hudN"></span><div class="hpb"><i id="ohp"></i></div></div>
   <div class="hp" id="hudMe"><span>أنت</span><div class="hpb me"><i id="php"></i></div></div>
 </div>
+<div id="hudPot" hidden></div>
 <div id="msg"></div>
+<div id="wallet"><button class="pill" id="coinB" aria-label="الذهب، افتح المتجر"><i class="coin"></i><b id="coinN">0</b><i class="plus">+</i></button><button class="pill" id="gemB" aria-label="الجواهر، افتح المتجر"><i class="gem"></i><b id="gemN">0</b></button></div>
 <button id="mute" aria-label="الصوت"></button>
 
 <div class="ov" id="menu">
@@ -111,6 +162,8 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
     <h2 id="eT"></h2>
     <div class="big" id="eTime"></div>
     <p class="tag" id="eSub"></p>
+    <p class="gain" id="eGain" hidden></p>
+    <button class="btn ghost" id="eDouble" hidden></button>
     <button class="btn" id="eMain"></button>
     <div class="links"><button class="link" id="eMenu">القائمة</button></div>
   </div>
@@ -122,6 +175,40 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
     <p>خذ لك تدريب سريع على الشاخص، نعلمك كيف ترمي قبل لا تبارز.</p>
     <button class="btn" id="welGo">ابدأ التدريب</button>
     <div class="links"><button class="link" id="welSkip">تخطّي</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="shop" hidden>
+  <div class="in">
+    <h2>المتجر</h2>
+    <p id="shopNote">كل شي هنا بالذهب والجواهر اللي تجمعها باللعب</p>
+    <div class="shopwal"><span><i class="coin"></i> <b id="sCoin"></b></span><span><i class="gem"></i> <b id="sGem"></b></span></div>
+    <button class="btn" id="adCoin"></button>
+    <button class="btn ghost" id="swapB"></button>
+    <h3>لون سهمك</h3>
+    <div id="trails"></div>
+    <div class="links"><button class="link" id="shopX">رجوع</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="daily" hidden>
+  <div class="in">
+    <h2>هدية اليوم</h2>
+    <p>كل يوم ترجع فيه تاخذ ذهب ببلاش</p>
+    <div class="big" id="dailyN"></div>
+    <button class="btn" id="dailyGo">خذها</button>
+  </div>
+</div>
+
+<div id="ad" hidden>
+  <div class="adbox">
+    <p class="adtag">إعلان</p>
+    <div class="adart"><b id="adArt"></b></div>
+    <h2 id="adT"></h2>
+    <p id="adS"></p>
+    <p id="adCount"></p>
+    <button class="btn" id="adX" hidden>كمّل</button>
+    <div class="links"><button class="link" id="adSkip" hidden>سكّر بدون جائزة</button></div>
   </div>
 </div>
 
@@ -146,6 +233,11 @@ let W=0,H=0,DPR=1,SP=1;
 const INK='#2b1810';
 const store={get(k){try{return JSON.parse(localStorage.getItem('sahm_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('sahm_'+k,JSON.stringify(v))}catch(e){}}};
 
+/* ---------- economy ---------- */
+// ALL the numbers live here, so they can be matched to another game's economy in one place.
+// Duels work like a table bet: you pay the entry, the winner takes double. Everything is bought with in-game gold and gems, never real money.
+const ECON={start:{c:500,g:5},fee:[50,100,250,500,1000],online:50,payout:2,winGems:1,firstWinGems:5,trainGift:100,daily:100,adCoins:50,swap:{g:10,c:500},adSec:5,rewardSec:15,
+ trails:[{id:'plain',n:'سهم عادي',col:'#fff1d6',price:0},{id:'gold',n:'سهم ذهبي',col:'#ffc23d',price:500},{id:'fire',n:'سهم ناري',col:'#ff6a2a',price:1500},{id:'jade',n:'سهم زمرّدي',col:'#5fe0a0',price:3000},{id:'night',n:'سهم الليل',col:'#9a7bff',price:6000}]};
 /* ---------- characters (SVG → images; placeholders until the 3D ones) ---------- */
 function charSVG(c,pose){const id=c.id+pose,sk=c.skin,dk='rgba(0,0,0,.18)',bw=c.belly?8:0;
 let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200"><defs><pattern id="p${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4efe6"/><rect width="2.6" height="6" fill="${c.sh}"/><rect width="6" height="2" fill="${c.sh}" opacity=".55"/></pattern></defs>`;
@@ -232,10 +324,11 @@ const resize=()=>{DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=inne
  SP=Math.min(Math.max(W*.8,300),460);S.camT=S.page*SP;S.cam=S.camT};
 addEventListener('resize',resize);resize();
 
-const show=id=>['menu','end'].forEach(k=>{const el=$(k);el.hidden=k!==id;if(k===id){el.classList.add('fade');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('fade')))}});
+const show=id=>{$('wallet').hidden=!id;['menu','end'].forEach(k=>{const el=$(k);el.hidden=k!==id;if(k===id){el.classList.add('fade');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('fade')))}})};
+const hideHud=()=>{$('hud').hidden=true;$('hudPot').hidden=true};
 const msg=(b,s,go)=>{$('msg').className=go?'go':'';$('msg').innerHTML=(b?`<b>${b}</b>`:'')+(s?`<span>${s}</span>`:'')};
 const hpUI=()=>{$('ohp').style.width=Math.max(0,S.ohp)+'%';$('php').style.width=Math.max(0,S.hp)+'%'};
-const hud=()=>{$('hud').hidden=false;$('hudMe').hidden=S.game!=='duel'&&S.game!=='online';
+const hud=()=>{const paid=S.game==='duel'||S.game==='online';$('hudPot').hidden=!paid;if(paid)$('hudPot').innerHTML=`الجائزة ${coinI} ${num(winOf(S.stake||0))}`;$('hud').hidden=false;$('hudMe').hidden=S.game!=='duel'&&S.game!=='online';
  $('hudN').textContent=S.game==='online'?'خصمك':S.game==='duel'?OPP[S.lvl].n:S.game==='train'?'تدريب · الشاخص':`اللاعب ${S.player===1?'الأول':'الثاني'}`;hpUI()};
 const opp=()=>S.game==='online'?OPP[onSkin]:S.game==='duel'?OPP[S.lvl]:S.game==='train'?DUM:Object.assign({},OPP[S.mi],{fakes:1});
 // scene geometry: GY is the ground line, each rival stands on his own crest
@@ -246,6 +339,56 @@ const groundY=x=>GY()-H*.022*Math.cos(2*Math.PI*(x-W/2-S.cam)/SP);
 // rivals that have a rigged 3D model (the rest are still flat drawings)
 const is3d=o=>o&&o.id==='a'&&window.R3D&&R3D.ready;
 const fig=()=>{const h=CH(),x=posX(S.page);return{x,y:groundY(x)+h*.03,h}};
+
+/* ---------- wallet ---------- */
+const bag=Object.assign({c:ECON.start.c,g:ECON.start.g,own:['plain'],eq:'plain'},store.get('bag')||{});
+const coinI='<i class="coin"></i>',gemI='<i class="gem"></i>',num=n=>Number(n).toLocaleString('en-US');
+const walletUI=()=>{$('coinN').textContent=num(bag.c);$('gemN').textContent=num(bag.g);$('sCoin').textContent=num(bag.c);$('sGem').textContent=num(bag.g)};
+const saveBag=bump=>{store.set('bag',bag);walletUI();if(bump)for(const id of bump){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
+const earn=(c,g)=>{bag.c+=c||0;bag.g+=g||0;if(c||g)clink();saveBag([c?'coinB':null,g?'gemB':null].filter(Boolean))};
+const pay=n=>{if(bag.c<n)return false;bag.c-=n;saveBag(['coinB']);return true};
+const feeOf=i=>ECON.fee[i],winOf=f=>f*ECON.payout;
+const trailCol=()=>(ECON.trails.find(t=>t.id===bag.eq)||ECON.trails[0]).col;
+// pay a rival's entry, or send the player to the shop for more gold
+function entry(i,fn){const f=feeOf(i);if(!pay(f)){shop(true,f);return}S.stake=f;fn()}
+
+/* ---------- ads ---------- */
+// A stand-in until a real ad network is plugged in. If the page has Google's H5 Games Ads (window.adBreak), that is used instead.
+// kind 'next': the ad every player sees after a match before playing on. kind 'reward': watched by choice for a prize; done(true) only if watched to the end.
+const HOUSE=[{a:'سهم السرى',t:'تحدّ صاحبك أونلاين',s:'سوّ غرفة وعطه الرقم، وكل واحد من جواله'},{a:'السهم الناري',t:'غيّر لون سهمك',s:'أنفق ذهبك في المتجر على سهم يلمع'},{a:'هدية كل يوم',t:'ارجع بكرة',s:'كل يوم تاخذ ذهب ببلاش'},{a:'شيخ الرماة',t:'تقدر توصل له؟',s:'خمسة خصوم، كل واحد أصعب من اللي قبله'}];
+let adI=0;
+function showAd(kind,done){
+ if(typeof window.adBreak==='function'){let ok=false;
+  if(kind==='reward')window.adBreak({type:'reward',name:'reward',beforeReward:sh=>sh(),adViewed:()=>{ok=true},adDismissed:()=>{},adBreakDone:()=>done(ok)});
+  else window.adBreak({type:'next',name:'after-match',adBreakDone:()=>done(true)});return}
+ const h=HOUSE[adI++%HOUSE.length],sec=kind==='reward'?ECON.rewardSec:ECON.adSec,t0=performance.now();
+ $('adArt').textContent=h.a;$('adT').textContent=h.t;$('adS').textContent=h.s;$('adX').hidden=true;$('adSkip').hidden=kind!=='reward';$('ad').hidden=false;
+ const end=ok=>{clearInterval(iv);$('ad').hidden=true;done(ok)};
+ $('adSkip').onclick=()=>end(false);
+ const iv=setInterval(()=>{const left=Math.ceil(sec-(performance.now()-t0)/1000);
+  if(left>0){$('adCount').textContent=kind==='reward'?`الجائزة بعد ${left}`:`تقدر تكمّل بعد ${left}`;return}
+  clearInterval(iv);$('adCount').textContent=kind==='reward'?'خذ جائزتك!':'';$('adSkip').hidden=true;$('adX').hidden=false;$('adX').onclick=()=>end(true)},200);
+ $('adCount').textContent=kind==='reward'?`الجائزة بعد ${sec}`:`تقدر تكمّل بعد ${sec}`}
+
+/* ---------- shop ---------- */
+function shop(v,need){$('shop').hidden=!v;if(!v)return;
+ $('shopNote').innerHTML=need?`<span class="note">تحتاج ${num(need)} ${coinI} للدخول، وعندك ${num(bag.c)}</span>`:'كل شي هنا بالذهب والجواهر اللي تجمعها باللعب';
+ $('shopNote').className=need?'':'';
+ $('adCoin').innerHTML=`شوف إعلان وخذ ${ECON.adCoins} ${coinI}`;
+ $('swapB').innerHTML=`بدّل ${ECON.swap.g} ${gemI} بـ ${num(ECON.swap.c)} ${coinI}`;$('swapB').disabled=bag.g<ECON.swap.g;
+ $('trails').innerHTML=ECON.trails.map(t=>{const own=bag.own.includes(t.id),on=bag.eq===t.id;
+  const b=on?'<button class="mini on" disabled>لابسه ✓</button>':own?`<button class="mini wear" data-t="${t.id}">لبّسه</button>`:`<button class="mini" data-t="${t.id}" ${bag.c<t.price?'disabled':''}>أنفق ${num(t.price)} ${coinI}</button>`;
+  return `<div class="item"><i class="sw" style="background:${t.col}"></i><span>${t.n}</span>${b}</div>`}).join('');
+ walletUI()}
+$('trails').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=ECON.trails.find(x=>x.id===b.dataset.t);
+ if(!bag.own.includes(t.id)){if(!pay(t.price))return;bag.own.push(t.id);clink()}bag.eq=t.id;saveBag();shop(true)};
+$('adCoin').onclick=()=>showAd('reward',ok=>{if(ok)earn(ECON.adCoins);shop(true)});
+$('swapB').onclick=()=>{if(bag.g<ECON.swap.g)return;bag.g-=ECON.swap.g;earn(ECON.swap.c);shop(true)};
+$('shopX').onclick=()=>{shop(false);if(S.st==='menu'&&S.sub==='pick')renderCard(false)};
+$('coinB').onclick=$('gemB').onclick=()=>shop(true);
+const today=()=>new Date().toDateString();
+function maybeDaily(){if(store.get('daily')===today()||!$('wel').hidden||!store.get('trained'))return;$('dailyN').innerHTML=`${coinI} ${ECON.daily}`;$('daily').hidden=false}
+$('dailyGo').onclick=()=>{store.set('daily',today());$('daily').hidden=true;earn(ECON.daily)};
 
 /* ---------- rounds ---------- */
 // every rival takes a few arrows: a head shot hurts more than a body shot
@@ -302,22 +445,33 @@ function oppShoot(now){const o=opp(),hit=Math.random()<o.acc;whoosh();
   if(S.hp<=0){S.st='done';S.dead=true;msg('');buzz([60,40,120]);setTimeout(()=>finish(false,null,`صادك ${o.n}`),600)}},230);
 }
 
-const E=(title,time,sub,btn,fn)=>{$('eT').textContent=title;$('eTime').textContent=time;$('eSub').textContent=sub;$('eMain').textContent=btn;$('eMain').onclick=fn;show('end')};
+// o.ad: an ad plays before either button goes on. o.gain: the coins line. o.double: coins a rewarded ad adds on top.
+const E=(title,time,sub,btn,fn,o={})=>{$('eT').textContent=title;$('eTime').textContent=time;$('eSub').textContent=sub;$('eMain').innerHTML=btn;
+ S.adDue=!!o.ad;const gate=f=>()=>{if(S.adDue){S.adDue=false;showAd('next',()=>f())}else f()};
+ $('eMain').onclick=gate(fn);$('eMenu').onclick=gate(renderMenu);
+ const g=$('eGain');g.innerHTML=o.gain||'';g.hidden=!o.gain;g.className='gain'+(o.lost?' lost':'');
+ const d=$('eDouble');d.hidden=!o.double;d.disabled=false;
+ if(o.double){d.innerHTML=`ضاعفها بإعلان · +${num(o.double)} ${coinI}`;
+  d.onclick=()=>{d.disabled=true;showAd('reward',ok=>{d.disabled=false;if(!ok)return;d.hidden=true;S.adDue=false;earn(o.double);g.innerHTML=`+${num(o.double*2)} ${coinI}`+(o.gems?` · +${o.gems} ${gemI}`:'')})}}
+ show('end')};
 function finish(win,t,why){
- msg('');$('hud').hidden=true;
+ msg('');hideHud();
  const fmt=x=>x==null?'—':x.toFixed(2)+'ث';
- if(S.game==='train'){store.set('trained',true);
-  return E('جاهز للمبارزة!',fmt(t),'خصمك يبيله كم سهم مثل الشاخص، بس هو يرمي عليك بعد.','يلا نلعب',renderMenu)}
+ if(S.game==='train'){const gift=!store.get('trainGift');store.set('trained',true);if(gift){store.set('trainGift',true);earn(ECON.trainGift)}
+  return E('جاهز للمبارزة!',fmt(t),'كل مبارزة لها دخول من الذهب، واللي يفوز ياخذ الضعف.','يلا نلعب',renderMenu,gift?{gain:`هدية التدريب +${ECON.trainGift} ${coinI}`}:{})}
  if(S.game==='majlis'){
   S.times[S.player-1]=win?t:null;
   if(S.player===1){S.player=2;return E(win?'طيّحته!':'ما طيّحته',fmt(win?t:null),(why?why+'. ':'')+'سلّم الجوال للاعب الثاني','دور اللاعب الثاني',startRound)}
   const[a,b]=S.times;let w;if(a==null&&b==null)w='تعادل، ما أحد طيّحه';else if(b==null||(a!=null&&a<b))w='فاز اللاعب الأول';else if(a==null||b<a)w='فاز اللاعب الثاني';else w='تعادل';
-  return E(w,`${fmt(a)} · ${fmt(b)}`,'الأول · الثاني','جولة ثانية',()=>{S.player=1;S.times=[];startRound()})}
- if(win){store.set('lvl',Math.max(store.get('lvl')||0,Math.min(4,S.lvl+1)));if(S.lvl===4)store.set('champ',true);
+  return E(w,`${fmt(a)} · ${fmt(b)}`,'الأول · الثاني','جولة ثانية',()=>{S.player=1;S.times=[];startRound()},{ad:true})}
+ const stake=S.stake||feeOf(S.lvl);S.stake=0;
+ if(win){const first=!beaten(S.lvl),prize=winOf(stake),gems=ECON.winGems+(first?ECON.firstWinGems:0);earn(prize,gems);
+  const po={ad:true,gain:`+${num(prize)} ${coinI} · +${gems} ${gemI}`,double:prize,gems};
+  store.set('lvl',Math.max(store.get('lvl')||0,Math.min(4,S.lvl+1)));if(S.lvl===4)store.set('champ',true);
   const bv=store.get('bv')||{};if(!bv[S.lvl]||t<bv[S.lvl]){bv[S.lvl]=t;store.set('bv',bv)}
-  if(S.lvl===4)return E('أنت شيخ الرماة!',fmt(t),'هزمت الخمسة كلهم','من البداية',()=>panTo(0));
-  return E('طيّحته!',fmt(t),`هزمت ${OPP[S.lvl].n} وباقي لك ${Math.max(0,S.hp)}٪ من صحتك`,`الخصم التالي: ${OPP[S.lvl+1].n}`,()=>panTo(S.lvl+1))}
- E(why||'خسرت','',S.dead?`باقي له ${Math.max(0,S.ohp)}٪ من صحته`:'انتظر ضربة الطبل المرة الجاية','أعد المبارزة',startRound);
+  if(S.lvl===4)return E('أنت شيخ الرماة!',fmt(t),'هزمت الخمسة كلهم',`من البداية · ${coinI} ${feeOf(0)}`,()=>entry(0,()=>panTo(0)),po);
+  const nx=S.lvl+1;return E('طيّحته!',fmt(t),`هزمت ${OPP[S.lvl].n} وباقي لك ${Math.max(0,S.hp)}٪ من صحتك`,`الخصم التالي · ${coinI} ${num(feeOf(nx))}`,()=>entry(nx,()=>panTo(nx)),po)}
+ E(why||'خسرت','',S.dead?`باقي له ${Math.max(0,S.ohp)}٪ من صحته`:'انتظر ضربة الطبل المرة الجاية',`أعد المبارزة · ${coinI} ${num(feeOf(S.lvl))}`,()=>entry(S.lvl,startRound),{ad:true,lost:true,gain:`راحت عليك ${num(stake)} ${coinI}`});
 }
 // slide along the dunes to the next rival, then duel
 function panTo(i){show(null);S.st='pan';S.oppHit=false;S.dead=false;S.stuck=[];S.inc=[];S.lvl=i;S.page=i;S.camT=i*SP;swish();
@@ -340,8 +494,9 @@ function renderCard(anim){
  const i=S.page,o=OPP[i],lock=i>unl(),bv=store.get('bv')||{},card=$('card');
  const fill=()=>{$('kick').textContent=`الخصم ${i+1} من 5`+(beaten(i)?' · مهزوم ✓':'');
   $('oName').textContent=lock?'؟؟؟':o.n;$('oTag').textContent=lock?'خصم مجهول ينتظرك':o.t;
-  $('best').textContent=bv[i]?`أفضل وقتك ${bv[i].toFixed(2)}ث`:'';
-  const g=$('go');g.disabled=lock;g.textContent=lock?`اهزم ${OPP[i-1].n} أول`:'بارِز'};
+
+  const f=feeOf(i);$('best').innerHTML=lock?'':`الفوز ${coinI} ${num(winOf(f))}`+(bv[i]?` · أفضل وقتك ${bv[i].toFixed(2)}ث`:'');
+  const g=$('go');g.disabled=lock;g.innerHTML=lock?`اهزم ${OPP[i-1].n} أول`:`بارِز · ${coinI} ${num(f)}`};
  if(anim){card.classList.add('swap');setTimeout(()=>{fill();card.classList.remove('swap')},160)}else fill();
  $('dots').innerHTML=OPP.map((_,j)=>`<i class="${j===i?'cur':beaten(j)?'won':''}"></i>`).join('');
  $('prev').disabled=i===0;$('next').disabled=i===NO-1;
@@ -350,15 +505,15 @@ function renderCard(anim){
 function setSub(v){S.sub=v;$('home').hidden=v!=='home';$('pick').hidden=v!=='pick';$('prev').hidden=$('next').hidden=v!=='pick';if(v==='pick')renderCard(false)}
 $('prev').onclick=()=>setPage(S.page-1);$('next').onclick=()=>setPage(S.page+1);
 addEventListener('keydown',e=>{if(S.st!=='menu'||S.sub!=='pick')return;if(e.key==='ArrowLeft')setPage(S.page+1);if(e.key==='ArrowRight')setPage(S.page-1)});
-$('go').onclick=()=>{if(S.page>unl())return;S.lvl=S.page;go('duel')};
+$('go').onclick=()=>{if(S.page>unl())return;const i=S.page;entry(i,()=>{S.lvl=i;go('duel')})};
 $('vsAI').onclick=()=>{ac();startWind();swish();setSub('pick')};
 $('vsP').onclick=()=>go('majlis');
 $('trainB').onclick=()=>go('train');
 $('back').onclick=()=>setSub('home');
 const welcome=v=>{$('wel').hidden=!v;if(!v)store.set('seenWel',true)};
 $('welGo').onclick=()=>{welcome(false);go('train')};$('welSkip').onclick=()=>welcome(false);
-function renderMenu(){if(S.game==='online'){closeWs();S.game='duel';S.sub='home'}$('mute').hidden=false;S.st='menu';S.oppHit=false;S.dead=false;S.inc=[];S.stuck=[];S.pops=[];$('hud').hidden=true;msg('');
- if(S.page>unl())S.page=unl();S.camT=S.page*SP;setSub(S.sub==='pick'&&S.game==='duel'?'pick':'home');show('menu')}
+function renderMenu(){if(S.game==='online'){closeWs();S.game='duel';S.sub='home'}$('mute').hidden=false;S.st='menu';S.oppHit=false;S.dead=false;S.inc=[];S.stuck=[];S.pops=[];hideHud();msg('');
+ if(S.page>unl())S.page=unl();S.camT=S.page*SP;setSub(S.sub==='pick'&&S.game==='duel'?'pick':'home');show('menu');maybeDaily()}
 async function go(game){ac();startWind();S.game=game;S.player=1;S.times=[];
  mode=await initSensors();startRound()}
 $('eMenu').onclick=renderMenu;
@@ -367,6 +522,8 @@ $('eMenu').onclick=renderMenu;
 // the server pairs two phones, times the drum and keeps both health bars
 const WS_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?`ws://${location.host}`:'wss://sahm-alsura-online.onrender.com';
 let ws=null,me=0,onSkin=0,downSent=false;
+// each online round costs the entry; the winner gets double. If the other player walks out mid-round you get your entry back.
+const netPay=()=>{if(S.netPaid)return;bag.c=Math.max(0,bag.c-ECON.online);saveBag(['coinB']);S.stake=ECON.online;S.netPaid=true};
 const wsend=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))};
 // say goodbye first: a bare close can take a long time to reach the server
 const closeWs=()=>{if(ws){const w=ws;ws=null;try{if(w.readyState===1)w.send('{"t":"leave"}');w.close()}catch(e){}}};
@@ -380,16 +537,16 @@ function connect(first){
  w.onopen=()=>{if(ws===w)wsend(first)};
  w.onmessage=e=>{if(ws!==w)return;let m;try{m=JSON.parse(e.data)}catch(_){return}onNet(m)};
  w.onclose=()=>{if(ws!==w)return;ws=null;
-  if(S.game==='online'&&S.st!=='menu'){S.st='done';msg('');$('hud').hidden=true;E('انقطع الاتصال','','تأكد من النت وجرّب مرة ثانية','القائمة',renderMenu)}
+  if(S.game==='online'&&S.st!=='menu'){const back=S.netPaid?S.stake||ECON.online:0;S.netPaid=false;S.stake=0;if(back)earn(back);S.st='done';msg('');hideHud();E('انقطع الاتصال','',back?'رجّعنا لك ذهب الدخول. تأكد من النت وجرّب مرة ثانية':'تأكد من النت وجرّب مرة ثانية','القائمة',renderMenu)}
   else{onBusy(false);onStatus('ما قدرنا نشبك. جرّب مرة ثانية')}};
 }
-async function onStart(first){ac();startWind();onBusy(true);onStatus('نشبك على السيرفر…');mode=await initSensors();connect(first)}
+async function onStart(first){if(bag.c<ECON.online){onStatus('');$('on').hidden=true;shop(true,ECON.online);return}ac();startWind();onBusy(true);onStatus('نشبك على السيرفر…');mode=await initSensors();connect(first)}
 function onNet(m){const now=performance.now();
  if(m.t==='wait4')onStatus('ندوّر لك خصم…');
  else if(m.t==='code')onStatus(`رقم غرفتك ${m.code} — عطه صاحبك وانتظره`);
  else if(m.t==='nocode'){onBusy(false);onStatus('ما فيه غرفة بهالرقم')}
- else if(m.t==='match'){me=m.you;onSkin=m.skin;S.game='online';$('on').hidden=true;startRound()}
- else if(m.t==='round')startRound();
+ else if(m.t==='match'){me=m.you;onSkin=m.skin;S.game='online';$('on').hidden=true;netPay();startRound()}
+ else if(m.t==='round'){netPay();startRound()}
  else if(m.t==='wait'){if(S.st==='lower')beginWait()}
  else if(m.t==='go'){if(S.st==='wait')signal()}
  else if(m.t==='shot'){
@@ -398,11 +555,13 @@ function onNet(m){const now=performance.now();
    setTimeout(()=>{S.hp=m.hp[me];hpUI();if(hit){S.hurtT=performance.now();thud();buzz(80)}},230)}}
  else if(m.t==='end'){S.st='done';msg('');
   if(m.why==='ko'){if(m.win)S.oppHit=true;else{S.dead=true;buzz([60,40,120])}}
-  setTimeout(()=>{if(S.game!=='online')return;$('hud').hidden=true;
+  const st=S.stake||ECON.online;S.netPaid=false;S.stake=0;if(m.win)earn(winOf(st));
+  setTimeout(()=>{if(S.game!=='online')return;hideHud();
    const sub=m.why==='foul'?(m.win?'خصمك رفع قبل الطبل':'فاول! رفعت قبل الطبل'):(m.win?`باقي لك ${Math.max(0,S.hp)}٪ من صحتك`:`باقي له ${Math.max(0,S.ohp)}٪ من صحته`);
-   E(m.win?'فزت!':'خسرت',m.win&&m.time?m.time.toFixed(2)+'ث':'',sub,'جولة ثانية',()=>{wsend({t:'again'});$('eMain').textContent='ننتظر خصمك…'})},m.why==='ko'?900:300)}
+   E(m.win?'فزت!':'خسرت',m.win&&m.time?m.time.toFixed(2)+'ث':'',sub,`جولة ثانية · ${coinI} ${ECON.online}`,()=>{if(bag.c<ECON.online){shop(true,ECON.online);return}wsend({t:'again'});$('eMain').textContent='ننتظر خصمك…'},
+    m.win?{ad:true,gain:`+${num(winOf(st))} ${coinI}`,double:winOf(st)}:{ad:true,lost:true,gain:`راحت عليك ${num(st)} ${coinI}`})},m.why==='ko'?900:300)}
  else if(m.t==='again'){$('eSub').textContent='خصمك يبي جولة ثانية'}
- else if(m.t==='left'){closeWs();if(S.game!=='online')return;S.st='done';msg('');$('hud').hidden=true;E('خصمك طلع','','دوّر لك خصم ثاني من القائمة','القائمة',renderMenu)}
+ else if(m.t==='left'){closeWs();if(S.game!=='online')return;const back=S.netPaid?S.stake||ECON.online:0;S.netPaid=false;S.stake=0;if(back)earn(back);S.st='done';msg('');hideHud();E('خصمك طلع','',back?'رجّعنا لك ذهب الدخول':'دوّر لك خصم ثاني من القائمة','القائمة',renderMenu,back?{gain:`+${num(back)} ${coinI}`}:{})}
 }
 $('vsOn').onclick=()=>onOpen(true);
 $('onFind').onclick=()=>onStart({t:'find'});
@@ -534,7 +693,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t
  if(windG)windG.gain.value=S.st==='menu'?.05:.025;
  scene(t,dt);
  const f=fig(),oy=f.y-f.h*.6;
- for(const a of S.arrows){const k=Math.min(1,(now-a.t)/150),x=a.x0+(a.x-a.x0)*k,y=a.y0+(a.y-a.y0)*k;if(k>=1&&now-a.t>260)continue;for(const[c,w]of[[INK,7],['#fff1d6',3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(a.x0-a.x)*.08,y+(a.y0-a.y)*.08);cx.stroke()}}
+ for(const a of S.arrows){const k=Math.min(1,(now-a.t)/150),x=a.x0+(a.x-a.x0)*k,y=a.y0+(a.y-a.y0)*k;if(k>=1&&now-a.t>260)continue;for(const[c,w]of[[INK,7],[trailCol(),3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(a.x0-a.x)*.08,y+(a.y0-a.y)*.08);cx.stroke()}}
  // the rival's arrows: a hit comes straight at you, a miss flies past
  S.inc=S.inc.filter(a=>now-a.t<330);cx.lineCap='round';
  for(const a of S.inc){const k=Math.min(1,(now-a.t)/230),tx=a.hit?W/2:W/2+a.side*W*.75,ty=a.hit?H*.74:H*.5,x=f.x+(tx-f.x)*k,y=oy+(ty-oy)*k;
@@ -550,8 +709,9 @@ function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t
  for(const p of S.pops){const k=(now-p.t)/850;cx.globalAlpha=1-k*k;cx.font='800 26px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(p.s,p.x+Math.cos(a*Math.PI/4)*2.5,p.y-30-k*34+Math.sin(a*Math.PI/4)*2.5);cx.fillStyle=p.c;cx.fillText(p.s,p.x,p.y-30-k*34)}cx.globalAlpha=1;
  if(S.st==='lower'||S.st==='wait'){const ok=isDown();const tx=ok?'القوس مرخي ✓':'…';cx.font='800 17px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(tx,W/2+Math.cos(a*Math.PI/4)*2,H*.86+Math.sin(a*Math.PI/4)*2);cx.fillStyle=ok?'#ffc23d':'#fff1d6';cx.fillText(tx,W/2,H*.86)}
  requestAnimationFrame(frame)}
-S.page=unl();renderMenu();S.cam=S.camT;
+walletUI();
 if(!store.get('trained')&&!store.get('seenWel'))welcome(true);
+S.page=unl();renderMenu();S.cam=S.camT;
 requestAnimationFrame(frame);
 }
 </script>
