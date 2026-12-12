@@ -318,9 +318,9 @@ const isUp=()=>mode==='gyro'?(ori&&pose().top>.7):!touchHeld;
 /* ---------- state ---------- */
 const S={st:'menu',sub:'home',game:'duel',lvl:0,page:0,cam:0,camT:0,player:1,times:[],downSince:0,sigAt:0,fakes:[],aiAt:0,
  aimX:0,aimY:0,cal:null,swayT:0,arrows:[],oppHit:false,nockUntil:0,hitT:0,mi:0,
- hp:100,ohp:100,hits:0,inc:[],pops:[],stuck:[],hurtT:-1e9,flinchT:-1e9,dead:false};
-let touchHeld=false,tStart=null,lastPt=null,drag=null;
-const resize=()=>{DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ hp:100,ohp:100,hits:0,inc:[],pops:[],stuck:[],hurtT:-1e9,flinchT:-1e9,dead:false,
+ dg:{x:0,y:0,from:0,to:0,t0:0,dur:0,next:0},dust:[],kickT:-1e9};
+let touchHeld=false,tStart=null,lastPt=null,drag=null;const resize=()=>{DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
  SP=Math.min(Math.max(W*.8,300),460);S.camT=S.page*SP;S.cam=S.camT};
 addEventListener('resize',resize);resize();
 
@@ -338,7 +338,24 @@ const posX=j=>W/2+S.cam-j*SP;
 const groundY=x=>GY()-H*.022*Math.cos(2*Math.PI*(x-W/2-S.cam)/SP);
 // rivals that have a rigged 3D model (the rest are still flat drawings)
 const is3d=o=>o&&o.id==='a'&&window.R3D&&R3D.ready;
-const fig=()=>{const h=CH(),x=posX(S.page);return{x,y:groundY(x)+h*.03,h}};
+// spot: where the rival stands before the drum. fig: where he is now, after his sidesteps and hops
+const spot=()=>{const h=CH(),x=posX(S.page);return{x,y:groundY(x)+h*.03,h}};
+const fig=()=>{const f=spot();if(S.st==='menu'||S.st==='pan')return f;f.x+=S.dg.x*f.h;f.y=groundY(f.x)+f.h*.03-S.dg.y*f.h*.05;return f};
+
+/* ---------- the rival sidesteps ---------- */
+// once the drum sounds he hops left and right so he is hard to hit; later rivals hop faster. Distances are in rival heights.
+const MV={a:.8,b:.9,c:1,d:1.12,e:1.25};
+function dodge(now){const D=S.dg,o=opp(),v=S.game==='train'?0:MV[o.id]||1;
+ if(S.st!=='aim'||S.oppHit||S.dead||!v){if(D.dur){D.dur=0;D.y=0}return}
+ if(D.dur&&now<D.t0+D.dur){const k=(now-D.t0)/D.dur;D.x=D.from+(D.to-D.from)*k*k*(3-2*k);D.y=Math.sin(k*Math.PI);return}
+ if(D.dur){D.x=D.to;D.y=0;D.dur=0;D.next=now+(220+Math.random()*620)/v;const f=fig();S.dust.push({x:f.x,y:f.y,t:now});return}
+ if(now<D.next)return;
+ const h=CH(),A=Math.max(.15,Math.min(.5,(W/2-h*.3)/h));let to;do{to=(Math.random()*2-1)*A}while(Math.abs(to-D.x)<A*.45);
+ D.from=D.x;D.to=to;D.t0=now;D.dur=(160+Math.abs(to-D.x)*300)/v}
+// a hit knocks your aim off: the mark jumps away and shakes, and you have to find him again
+function knock(){const a=Math.random()*Math.PI*2,m=Math.min(W,H)*(.12+Math.random()*.07),dx=Math.cos(a)*m,dy=Math.sin(a)*m;S.kickT=performance.now();
+ if(mode==='gyro'){if(S.cal){const K=Math.min(W,H)/32;S.cal.yaw-=dx/K;S.cal.pitch+=dy/K}}
+ else{S.aimX=Math.max(24,Math.min(W-24,S.aimX+dx));S.aimY=Math.max(70,Math.min(H*.86,S.aimY+dy))}}
 
 /* ---------- wallet ---------- */
 const bag=Object.assign({c:ECON.start.c,g:ECON.start.g,own:['plain'],eq:'plain'},store.get('bag')||{});
@@ -396,6 +413,7 @@ const HEAD=50,BODY=34;
 function startRound(){
  show(null);$('mute').hidden=true;S.cal=null;S.arrows=[];S.oppHit=false;S.sigAt=0;
  S.hp=100;S.ohp=100;S.inc=[];S.pops=[];S.stuck=[];S.hurtT=-1e9;S.flinchT=-1e9;S.dead=false;S.hits=0;
+ S.dg={x:0,y:0,from:0,to:0,t0:0,dur:0,next:0};S.dust=[];S.kickT=-1e9;
  if(S.game==='majlis'&&S.player===1)S.mi=Math.floor(Math.random()*NO);
  hud();lower();
 }
@@ -412,7 +430,7 @@ function signal(){
  S.st='aim';S.sigT=performance.now();drum();drum(.18);buzz(120);
  $('flash').style.transition='none';$('flash').style.opacity=.55;requestAnimationFrame(()=>{$('flash').style.transition='';$('flash').style.opacity=0});
  msg('ارمِ!','',true);setTimeout(()=>{if(S.st==='aim')msg('',S.game==='train'?tip():'')},650);
- const o=opp();S.aiAt=S.sigT+o.rt*1000*(.9+Math.random()*.2);S.cyc=S.sigT;S.first=true;
+ const o=opp();S.aiAt=S.sigT+o.rt*1000*(.9+Math.random()*.2);S.cyc=S.sigT;S.first=true;S.dg.next=S.sigT+150+Math.random()*250;
  if(mode==='touch'){const f=fig(),ang=Math.random()*Math.PI*2,r=Math.min(W,H)*.22;S.aimX=f.x+Math.cos(ang)*r;S.aimY=f.y-f.h*.55+Math.sin(ang)*r}
 }
 function foul(){S.st='done';finish(false,null,'فاول! رفعت قبل الطبل')}
@@ -441,7 +459,7 @@ function oppShoot(now){const o=opp(),hit=Math.random()<o.acc;whoosh();
  S.inc.push({t:now,hit,side:Math.random()<.5?-1:1});
  S.aiAt=now+o.iv*1000*(.85+Math.random()*.3);S.cyc=now;S.first=false;
  setTimeout(()=>{if(S.st!=='aim'||!hit)return;
-  S.hp-=o.dmg;S.hurtT=performance.now();thud();buzz(80);hpUI();
+  S.hp-=o.dmg;S.hurtT=performance.now();knock();thud();buzz(80);hpUI();
   if(S.hp<=0){S.st='done';S.dead=true;msg('');buzz([60,40,120]);setTimeout(()=>finish(false,null,`صادك ${o.n}`),600)}},230);
 }
 
@@ -479,7 +497,9 @@ function panTo(i){show(null);S.st='pan';S.oppHit=false;S.dead=false;S.stuck=[];S
 
 /* ---------- aim ---------- */
 function aimPt(){
- const sway=Math.sin(S.swayT*1.3)*4+Math.sin(S.swayT*2.1)*3,swayY=Math.cos(S.swayT*1.1)*4,f=fig();
+ let sway=Math.sin(S.swayT*1.3)*4+Math.sin(S.swayT*2.1)*3,swayY=Math.cos(S.swayT*1.1)*4;const f=spot();
+ // right after a hit the mark shakes hard for a moment
+ const kk=(performance.now()-S.kickT)/650;if(kk<1){const m=Math.min(W,H)*.05*(1-kk)*(1-kk);sway+=Math.sin(kk*38)*m;swayY+=Math.cos(kk*31)*m}
  if(mode==='gyro'){if(!S.cal||!ori)return{x:-99,y:-99};const p=pose(),K=Math.min(W,H)/32;
   return{x:f.x+angD(p.yaw,S.cal.yaw)*K+sway,y:f.y-f.h*.55-(p.pitch-S.cal.pitch)*K+swayY}}
  return{x:S.aimX+sway,y:S.aimY+swayY}
@@ -552,7 +572,7 @@ function onNet(m){const now=performance.now();
  else if(m.t==='shot'){
   if(m.by===me){S.ohp=m.hp[1-me];hpUI()}
   else{const hit=m.hit!=='miss';whoosh();S.inc.push({t:now,hit,side:Math.random()<.5?-1:1});
-   setTimeout(()=>{S.hp=m.hp[me];hpUI();if(hit){S.hurtT=performance.now();thud();buzz(80)}},230)}}
+   setTimeout(()=>{S.hp=m.hp[me];hpUI();if(hit){S.hurtT=performance.now();if(S.st==='aim')knock();thud();buzz(80)}},230)}}
  else if(m.t==='end'){S.st='done';msg('');
   if(m.why==='ko'){if(m.win)S.oppHit=true;else{S.dead=true;buzz([60,40,120])}}
   const st=S.stake||ECON.online;S.netPaid=false;S.stake=0;if(m.win)earn(winOf(st));
@@ -651,12 +671,16 @@ function drawChars(t){const lineup=S.st==='menu'||S.st==='pan',now=performance.n
  for(let j=0;j<NO;j++){if(!lineup&&j!==S.page)continue;
   let o=OPP[j],pose='idle',sil=lineup&&j>unl();
   if(!lineup){o=opp();pose=(S.st==='aim'||S.dead)?'draw':'idle'}
-  const x=posX(j),h=CH(),w=h*.5;if(x<-w||x>W+w)continue;const y=groundY(x)+h*.03;
+  const F=lineup?null:fig(),x=lineup?posX(j):F.x,h=CH(),w=h*.5;if(x<-w||x>W+w)continue;const gy=groundY(x)+h*.03,y=lineup?gy:F.y;
+  // mid-hop he leans the way he is going
+  const D=S.dg,lean=lineup?0:Math.sign(D.to-D.from)*D.y*.08,hop=lineup?0:D.y;
+  if(!lineup){S.dust=S.dust.filter(d=>now-d.t<420);cx.lineWidth=2;cx.strokeStyle=INK;cx.fillStyle='#fff1d6';
+   for(const d of S.dust){const k=(now-d.t)/420;cx.globalAlpha=1-k*k;for(const s of[-1,1])for(let i=0;i<2;i++){cx.beginPath();cx.arc(d.x+s*h*(.1+k*.13+i*.06),d.y-h*(.012+i*.022+k*.02),h*(.022+k*.025)*(1-i*.3),0,7);cx.fill();cx.stroke()}}cx.globalAlpha=1}
   const d3=!sil&&is3d(o);let hp={x:0,y:0};
   if(d3){R3D.update({mode:!lineup&&S.oppHit?'down':!lineup&&S.st==='aim'?'aim':'idle',now,cyc:S.cyc||0,shotAt:S.game==='duel'?S.aiAt:0,first:!!S.first,flinchT:lineup?-1e9:S.flinchT});hp=R3D.at('Hips');
-   cx.fillStyle='rgba(28,11,34,.3)';cx.beginPath();cx.ellipse(x+hp.x*h,y-h*.012,h*.2,h*.03,0,0,7);cx.fill();
-   R3D.draw(cx,x,y-h*.02,h,DPR)}
-  cx.save();cx.translate(x,y);
+   cx.fillStyle='rgba(28,11,34,.3)';cx.beginPath();cx.ellipse(x+hp.x*h,gy-h*.012,h*.2*(1-hop*.3),h*.03*(1-hop*.3),0,0,7);cx.fill();
+   cx.save();cx.translate(x,y-h*.02);cx.rotate(lean);R3D.draw(cx,0,0,h,DPR);cx.restore()}
+  cx.save();cx.translate(x,y);cx.rotate(lean);
   if(!lineup&&!d3){if(S.oppHit)cx.rotate(Math.min(1.4,(t-S.hitT)*4));else{const k=(now-S.flinchT)/220;if(k<1)cx.rotate(Math.sin(k*Math.PI)*.09)}}
   if(!d3)cx.scale(1,1+Math.sin(t*2.2+j)*.008);
   const im=sil?o.img.sil:o.img[pose];
@@ -686,12 +710,15 @@ function tick(){const now=performance.now(),t=now/1000;S.swayT=t;
   if(mode==='gyro'&&!S.cal&&ori&&pose().top>.6){const p=pose(),off=(Math.random()<.5?-1:1)*(4+Math.random()*5);S.cal={yaw:p.yaw+off,pitch:p.pitch+(Math.random()*6-3)}}
   if(S.game==='duel'&&now>=S.aiAt)oppShoot(now);
   if(S.game==='majlis'&&now-S.sigT>10000){S.st='done';finish(false,null,'خلص الوقت')}}
+ dodge(now);
  if(S.oppHit&&!S.hitT)S.hitT=t;if(!S.oppHit)S.hitT=0}
 setInterval(tick,16);
 function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t;
  if(!drag)S.cam+=(S.camT-S.cam)*(1-Math.exp(-dt*(S.st==='pan'?3.5:8)));
  if(windG)windG.gain.value=S.st==='menu'?.05:.025;
- scene(t,dt);
+ // a hit rocks the whole view for a moment
+ const hk=(now-S.hurtT)/260;cx.save();if(hk<1&&!S.dead){const m=9*(1-hk);cx.translate((Math.random()*2-1)*m,(Math.random()*2-1)*m)}
+ scene(t,dt);cx.restore();
  const f=fig(),oy=f.y-f.h*.6;
  for(const a of S.arrows){const k=Math.min(1,(now-a.t)/150),x=a.x0+(a.x-a.x0)*k,y=a.y0+(a.y-a.y0)*k;if(k>=1&&now-a.t>260)continue;for(const[c,w]of[[INK,7],[trailCol(),3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(a.x0-a.x)*.08,y+(a.y0-a.y)*.08);cx.stroke()}}
  // the rival's arrows: a hit comes straight at you, a miss flies past
