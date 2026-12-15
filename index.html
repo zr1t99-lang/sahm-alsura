@@ -122,6 +122,27 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
 #adCount{font-weight:800;opacity:.7;margin-top:10px}
 #adX[hidden],#adSkip[hidden]{display:none}
 .adbox .link{text-shadow:none;opacity:.7}
+/* main menu */
+.play{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70px;line-height:1.15;margin-top:12px}
+.play span{font-size:25px}.play small{font-size:13px;opacity:.72;margin:3px 0 0}
+.btn.green{background:#7fd35a}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 7px;border-radius:14px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:800 13px/1.2 Tajawal,sans-serif;position:relative}
+.tile svg{width:30px;height:30px}.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tile .dot{position:absolute;top:-6px;inset-inline-end:-4px;width:14px;height:14px;border-radius:50%;background:#e8452f;border:2.5px solid var(--ink)}.tile .dot[hidden]{display:none}
+/* locker */
+.tabs{display:flex;gap:6px;margin:10px 0 6px;padding:4px;background:rgba(43,24,16,.1);border-radius:14px}
+.tabs button{flex:1;min-height:40px;border-radius:10px;font-weight:800;font-size:15px}
+.tabs button.cur{background:var(--gold);border:2.5px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.lnote{font-size:14px;opacity:.75;min-height:2.6em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.sk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border:3px solid var(--ink);border-radius:14px;background:#fff8e8}
+.sk.cur{background:#fff0b8;box-shadow:0 0 0 3px var(--gold)}
+.sk span{font-weight:800;font-size:14px;line-height:1.2}.sk small{font-size:12px;font-weight:800;opacity:.6;min-height:40px;display:grid;place-items:center}
+.pv{position:relative;height:92px;width:100%;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 60%,#ffe7a8,#f6c374 70%)}
+.pv img{height:88px}.pv img.shut{filter:brightness(0);opacity:.55}.pv b{position:absolute;font:700 40px 'Reem Kufi',serif;color:var(--cream);text-shadow:var(--out)}
+.pv svg{width:66px;height:66px}
+.sk .mini{width:100%;padding:0 4px;font-size:12.5px;min-height:36px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#flash,#card,.ov,.btn{transition:none}.sheet .in{animation:none}}
 @media (max-height:640px){.top{margin-top:2vh}h1{font-size:42px}.sub{display:none}h2{font-size:28px}}
 </style>
@@ -145,9 +166,14 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
   <button class="arrow" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="arrow" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="bot" id="home">
-    <button class="btn" id="vsAI">ضد الكمبيوتر</button>
-    <button class="btn ghost" id="vsOn">ضد ناس <small>أونلاين</small></button>
-    <div class="links"><button class="link" id="vsP">لاعبَين بجوال واحد</button><span>·</span><button class="link" id="trainB">التدريب</button></div>
+    <button class="btn play" id="vsAI"><span>ضد الكمبيوتر</span><small id="aiSub"></small></button>
+    <button class="btn play green" id="vsOn"><span>أونلاين</span><small id="onSub"></small></button>
+    <div class="tiles">
+      <button class="tile" id="lockB"><i class="dot" id="lockDot" hidden></i><svg viewBox="0 0 32 32" fill="none" stroke="#2b1810" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 5 L16 9 L21 5 L28 10 L25 15 L22 13 L22 28 L10 28 L10 13 L7 15 L4 10Z" fill="#ffc23d"/><path d="M16 9 L16 28"/></svg>الخزانة</button>
+      <button class="tile" id="shopB"><svg viewBox="0 0 32 32" fill="none" stroke="#2b1810" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 11 H26 L24 28 H8Z" fill="#7fd35a"/><path d="M11 14 V9 a5 5 0 0 1 10 0 V14"/></svg>المتجر</button>
+      <button class="tile" id="trainB"><svg viewBox="0 0 32 32" fill="none" stroke="#2b1810" stroke-width="2.4"><circle cx="16" cy="16" r="12" fill="#fff1d6"/><circle cx="16" cy="16" r="7.5" fill="#e8452f"/><circle cx="16" cy="16" r="3" fill="#fff1d6"/></svg>التدريب</button>
+      <button class="tile" id="vsP"><svg viewBox="0 0 32 32" fill="none" stroke="#2b1810" stroke-width="2.4" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3" fill="#45bfe9"/><path d="M14 25 H18" stroke-linecap="round"/></svg>جوال واحد</button>
+    </div>
   </div>
   <div class="bot" id="pick" hidden>
     <div class="dots" id="dots"></div>
@@ -185,9 +211,18 @@ h2{font:700 32px/1.2 "Reem Kufi",serif;margin:2px 0}
     <div class="shopwal"><span><i class="coin"></i> <b id="sCoin"></b></span><span><i class="gem"></i> <b id="sGem"></b></span></div>
     <button class="btn" id="adCoin"></button>
     <button class="btn ghost" id="swapB"></button>
-    <h3>لون سهمك</h3>
-    <div id="trails"></div>
+    <button class="btn ghost" id="toLock">الخزانة: قوس وسهم وشخصيات</button>
     <div class="links"><button class="link" id="shopX">رجوع</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="lock" hidden>
+  <div class="in">
+    <h2>الخزانة</h2>
+    <div class="tabs"><button data-k="me">شخصيتك</button><button data-k="bow">القوس</button><button data-k="arr">السهم</button></div>
+    <p class="lnote" id="lockNote"></p>
+    <div class="grid" id="lockG"></div>
+    <div class="links"><button class="link" id="lockX">رجوع</button></div>
   </div>
 </div>
 
@@ -237,7 +272,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('sahm_'+k))}catch
 // ALL the numbers live here, so they can be matched to another game's economy in one place.
 // Duels work like a table bet: you pay the entry, the winner takes double. Everything is bought with in-game gold and gems, never real money.
 const ECON={start:{c:500,g:5},fee:[50,100,250,500,1000],online:50,payout:2,winGems:1,firstWinGems:5,trainGift:100,daily:100,adCoins:50,swap:{g:10,c:500},adSec:5,rewardSec:15,
- trails:[{id:'plain',n:'سهم عادي',col:'#fff1d6',price:0},{id:'gold',n:'سهم ذهبي',col:'#ffc23d',price:500},{id:'fire',n:'سهم ناري',col:'#ff6a2a',price:1500},{id:'jade',n:'سهم زمرّدي',col:'#5fe0a0',price:3000},{id:'night',n:'سهم الليل',col:'#9a7bff',price:6000}]};
+ trails:[{id:'plain',n:'سهم عادي',col:'#fff1d6',price:0},{id:'gold',n:'سهم ذهبي',col:'#ffc23d',price:500},{id:'fire',n:'سهم ناري',col:'#ff6a2a',price:1500},{id:'jade',n:'سهم زمرّدي',col:'#5fe0a0',price:3000},{id:'night',n:'سهم الليل',col:'#9a7bff',gems:30}],
+ bows:[{id:'wood',n:'خشب سدر',col:'#8a4a22',price:0},{id:'ebony',n:'أبنوس',col:'#4a3830',price:800},{id:'gold',n:'ذهبي',col:'#e0a92a',price:2000},{id:'jade',n:'زمرّدي',col:'#2fae7a',price:4000},{id:'ruby',n:'ياقوتي',col:'#c22d3a',gems:40}]};
 /* ---------- characters (SVG → images; placeholders until the 3D ones) ---------- */
 function charSVG(c,pose){const id=c.id+pose,sk=c.skin,dk='rgba(0,0,0,.18)',bw=c.belly?8:0;
 let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200"><defs><pattern id="p${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4efe6"/><rect width="2.6" height="6" fill="${c.sh}"/><rect width="6" height="2" fill="${c.sh}" opacity=".55"/></pattern></defs>`;
@@ -279,20 +315,52 @@ const dummyImg=mkImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 2
 const DUM={n:'الشاخص',rt:99,fakes:0,img:{idle:dummyImg,draw:dummyImg}};DUM.img.sil=DUM.img.silD=silhouette(dummyImg);
 
 /* ---------- audio ---------- */
+// Everything is made in the browser, nothing to download. A small room echo makes the drum and the bow sound real.
 let AC=null,muted=!!store.get('mute'),windG=null;
 const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
-const out=()=>{const a=ac();if(!a)return null;if(!a.master){a.master=a.createGain();a.master.connect(a.destination)}a.master.gain.value=muted?0:1;return a.master};
-const noise=(a,dur)=>{const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s};
-function drum(t0){const a=ac(),o0=out();if(!a)return;const t=a.currentTime+(t0||0);
- const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.4);
- g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(g).connect(o0);o.start(t);o.stop(t+.6);
- const n=noise(a,.15),f=a.createBiquadFilter(),ng=a.createGain();f.type='lowpass';f.frequency.value=900;ng.gain.setValueAtTime(.6,t);ng.gain.exponentialRampToValueAtTime(.001,t+.15);n.connect(f).connect(ng).connect(o0);n.start(t)}
-function clink(){const a=ac(),o0=out();if(!a)return;const t=a.currentTime;[2350,3120,4410].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=fq;g.gain.setValueAtTime(.18/(i+1),t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(o0);o.start(t);o.stop(t+.5)})}
-function whoosh(){const a=ac(),o0=out();if(!a)return;const t=a.currentTime,n=noise(a,.3),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(600,t);f.frequency.exponentialRampToValueAtTime(3000,t+.25);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);n.connect(f).connect(g).connect(o0);n.start(t)}
-function swish(){const a=ac(),o0=out();if(!a)return;const t=a.currentTime,n=noise(a,.25),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(500,t+.22);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.24);n.connect(f).connect(g).connect(o0);n.start(t)}
-function thud(){const a=ac(),o0=out();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(60,t+.2);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(o0);o.start(t);o.stop(t+.3)}
-function startWind(){const a=ac(),o0=out();if(!a||windG)return;const n=noise(a,4);n.loop=true;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=420;windG=a.createGain();windG.gain.value=.05;
- const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(windG.gain);lfo.start();n.connect(f).connect(windG).connect(o0);n.start()}
+const out=()=>{const a=ac();if(!a)return null;if(!a.master){a.master=a.createGain();const k=a.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=4;a.master.connect(k).connect(a.destination);
+  const len=a.sampleRate*1.3|0,b=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  a.rv=a.createConvolver();a.rv.buffer=b;a.rv.connect(a.master)}
+ a.master.gain.value=muted?0:.9;return a.master};
+// a sound's way out: dry, plus some echo
+const bus=(a,wet)=>{const g=a.createGain(),o=out();g.connect(o);if(wet){const s=a.createGain();s.gain.value=wet;g.connect(s).connect(a.rv)}return g};
+const env=(p,t,peak,att,dec)=>{p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(peak,t+att);p.exponentialRampToValueAtTime(.0001,t+att+dec)};
+const noise=(a,dur)=>{const b=a.createBuffer(1,a.sampleRate*dur|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s};
+const tone=(a,type,f0,f1,t,dur,peak,to,att)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);env(g.gain,t,peak,att||.004,dur);o.connect(g).connect(to);o.start(t);o.stop(t+dur+.05)};
+const hiss=(a,type,f0,f1,q,t,dur,peak,to,att)=>{const n=noise(a,dur+.05),f=a.createBiquadFilter(),g=a.createGain();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g.gain,t,peak,att||.003,dur);n.connect(f).connect(g).connect(to);n.start(t)};
+// a plucked string (Karplus-Strong): the bow, and the notes of the little tunes
+const PL={};
+function pluckBuf(a,f,dur){const k=f+'_'+dur;if(PL[k])return PL[k];const sr=a.sampleRate,n=sr*dur|0,b=a.createBuffer(1,n,sr),d=b.getChannelData(0),p=Math.max(2,Math.round(sr/f)),r=new Float32Array(p);
+ for(let i=0;i<p;i++)r[i]=Math.random()*2-1;let j=0;for(let i=0;i<n;i++){const v=r[j],nx=(j+1)%p;d[i]=v;r[j]=.4985*(v+r[nx]);j=nx}return PL[k]=b}
+function pluck(f,t,peak,dur,wet){const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain(),lp=a.createBiquadFilter();s.buffer=pluckBuf(a,f,dur||1);lp.type='lowpass';lp.frequency.value=Math.min(9000,f*14);
+ g.gain.value=peak;s.connect(lp).connect(g).connect(bus(a,wet==null?.25:wet));s.start(a.currentTime+(t||0))}
+// the tabl: a deep "dum" then a sharp "tak" — the signal to shoot
+function drum(t0,tak){const a=ac();if(!a)return;const t=a.currentTime+(t0||0),o=bus(a,.4);
+ if(tak){tone(a,'sine',330,210,t,.16,.55,o);hiss(a,'bandpass',2600,1800,1.4,t,.07,.55,o)}
+ else{tone(a,'sine',96,56,t,.75,1,o);tone(a,'sine',190,110,t,.22,.35,o);hiss(a,'lowpass',1400,500,.7,t,.09,.5,o)}}
+// a light tap on the drum's rim: a fake-out while you wait
+function tik(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.3);tone(a,'sine',520,420,t,.07,.22,o);hiss(a,'bandpass',3200,3200,2,t,.04,.25,o)}
+// gold coming in: two bright chimes
+function clink(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.25);[[1568,0],[2093,.075]].forEach(([f,d])=>{tone(a,'triangle',f,f,t+d,.38,.16,o);tone(a,'sine',f*2.76,f*2.76,t+d,.12,.04,o)})}
+// your bow: the string snaps back, the arrow leaves
+function twang(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.15);pluck(98,0,.7,.7,.2);tone(a,'sine',140,60,t,.1,.4,o);hiss(a,'highpass',1800,5200,.7,t+.02,.18,.16,o,.03)}
+// his arrow coming at you: it grows, then cuts off
+function incoming(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.1);hiss(a,'bandpass',500,2600,3,t,.24,.4,o,.2)}
+const whoosh=incoming;
+// your arrow lands in him
+function thwack(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.2);hiss(a,'bandpass',1900,900,1.2,t,.05,.9,o);tone(a,'triangle',170,70,t,.14,.6,o);tone(a,'square',900,600,t,.025,.08,o)}
+// his arrow lands in you: heavier and muffled
+function hurt(){const a=ac();if(!a)return;const t=a.currentTime,o=bus(a,.15);tone(a,'sine',120,42,t,.32,1,o);hiss(a,'lowpass',600,200,.7,t,.12,.7,o)}
+const thud=hurt;
+// moving between rivals
+function swish(){const a=ac();if(!a)return;hiss(a,'bandpass',1600,500,1.1,a.currentTime,.22,.1,bus(a,.1),.05)}
+// a soft tap on every button
+function tap(){const a=ac();if(!a)return;tone(a,'sine',880,660,a.currentTime,.05,.08,bus(a,0))}
+// little tunes on a plucked string, in a desert mode (D, E flat, F sharp, G, A)
+function tune(notes,step){notes.forEach((f,i)=>pluck(f,i*step,.45,1.2,.35))}
+const winTune=()=>tune([293.7,370,440,587.3,740],.11),loseTune=()=>tune([440,370,311.1,293.7],.2);
+function startWind(){const a=ac(),o0=out();if(!a||windG)return;const n=noise(a,4);n.loop=true;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;windG=a.createGain();windG.gain.value=.03;
+ const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.11;lg.gain.value=.015;lfo.connect(lg).connect(windG.gain);lfo.start();n.connect(f).connect(windG).connect(o0);n.start()}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const setMuteIcon=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'}</svg>`};
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);out();setMuteIcon()};setMuteIcon();
@@ -358,7 +426,7 @@ function knock(){const a=Math.random()*Math.PI*2,m=Math.min(W,H)*(.12+Math.rando
  else{S.aimX=Math.max(24,Math.min(W-24,S.aimX+dx));S.aimY=Math.max(70,Math.min(H*.86,S.aimY+dy))}}
 
 /* ---------- wallet ---------- */
-const bag=Object.assign({c:ECON.start.c,g:ECON.start.g,own:['plain'],eq:'plain'},store.get('bag')||{});
+const bag=Object.assign({c:ECON.start.c,g:ECON.start.g,own:['plain'],eq:'plain',bows:['wood'],bow:'wood',me:0},store.get('bag')||{});
 const coinI='<i class="coin"></i>',gemI='<i class="gem"></i>',num=n=>Number(n).toLocaleString('en-US');
 const walletUI=()=>{$('coinN').textContent=num(bag.c);$('gemN').textContent=num(bag.g);$('sCoin').textContent=num(bag.c);$('sGem').textContent=num(bag.g)};
 const saveBag=bump=>{store.set('bag',bag);walletUI();if(bump)for(const id of bump){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
@@ -366,6 +434,7 @@ const earn=(c,g)=>{bag.c+=c||0;bag.g+=g||0;if(c||g)clink();saveBag([c?'coinB':nu
 const pay=n=>{if(bag.c<n)return false;bag.c-=n;saveBag(['coinB']);return true};
 const feeOf=i=>ECON.fee[i],winOf=f=>f*ECON.payout;
 const trailCol=()=>(ECON.trails.find(t=>t.id===bag.eq)||ECON.trails[0]).col;
+const bowCol=()=>(ECON.bows.find(t=>t.id===bag.bow)||ECON.bows[0]).col;
 // pay a rival's entry, or send the player to the shop for more gold
 function entry(i,fn){const f=feeOf(i);if(!pay(f)){shop(true,f);return}S.stake=f;fn()}
 
@@ -393,16 +462,44 @@ function shop(v,need){$('shop').hidden=!v;if(!v)return;
  $('shopNote').className=need?'':'';
  $('adCoin').innerHTML=`شوف إعلان وخذ ${ECON.adCoins} ${coinI}`;
  $('swapB').innerHTML=`بدّل ${ECON.swap.g} ${gemI} بـ ${num(ECON.swap.c)} ${coinI}`;$('swapB').disabled=bag.g<ECON.swap.g;
- $('trails').innerHTML=ECON.trails.map(t=>{const own=bag.own.includes(t.id),on=bag.eq===t.id;
-  const b=on?'<button class="mini on" disabled>لابسه ✓</button>':own?`<button class="mini wear" data-t="${t.id}">لبّسه</button>`:`<button class="mini" data-t="${t.id}" ${bag.c<t.price?'disabled':''}>أنفق ${num(t.price)} ${coinI}</button>`;
-  return `<div class="item"><i class="sw" style="background:${t.col}"></i><span>${t.n}</span>${b}</div>`}).join('');
  walletUI()}
-$('trails').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=ECON.trails.find(x=>x.id===b.dataset.t);
- if(!bag.own.includes(t.id)){if(!pay(t.price))return;bag.own.push(t.id);clink()}bag.eq=t.id;saveBag();shop(true)};
 $('adCoin').onclick=()=>showAd('reward',ok=>{if(ok)earn(ECON.adCoins);shop(true)});
 $('swapB').onclick=()=>{if(bag.g<ECON.swap.g)return;bag.g-=ECON.swap.g;earn(ECON.swap.c);shop(true)};
 $('shopX').onclick=()=>{shop(false);if(S.st==='menu'&&S.sub==='pick')renderCard(false)};
-$('coinB').onclick=$('gemB').onclick=()=>shop(true);
+$('coinB').onclick=$('gemB').onclick=$('shopB').onclick=()=>shop(true);
+$('toLock').onclick=()=>{shop(false);locker(true)};
+
+/* ---------- locker: your character, bow and arrow ---------- */
+// characters open up by beating that rival; bows and arrows are bought with gold, the best ones with gems
+const priceH=it=>it.gems?`${it.gems} ${gemI}`:`${num(it.price)} ${coinI}`;
+const canBuy=it=>it.gems?bag.g>=it.gems:bag.c>=it.price;
+const buy=it=>{if(!it.gems)return pay(it.price);if(bag.g<it.gems)return false;bag.g-=it.gems;saveBag(['gemB']);return true};
+const bowSVG=c=>`<svg viewBox="0 0 60 60"><path d="M18 6 Q50 30 18 54" stroke="#2b1810" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M18 6 Q50 30 18 54" stroke="${c}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M18 6 L18 54" stroke="#2b1810" stroke-width="1.6"/></svg>`;
+const arrSVG=c=>`<svg viewBox="0 0 60 60"><path d="M10 50 L48 12" stroke="#2b1810" stroke-width="8" stroke-linecap="round"/><path d="M10 50 L48 12" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><path d="M52 8 L38 13 L47 22Z" fill="#d8433a" stroke="#2b1810" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 44 L16 52 M5 49 L11 55" stroke="#2b1810" stroke-width="3" stroke-linecap="round"/></svg>`;
+let lockK='me';
+function locker(v){$('lock').hidden=!v;if(!v)return;
+ document.querySelectorAll('#lock .tabs button').forEach(b=>b.classList.toggle('cur',b.dataset.k===lockK));
+ const g=$('lockG');
+ if(lockK==='me'){$('lockNote').textContent='خصمك بالأونلاين يشوفك بهالشكل. اهزم خصم ضد الكمبيوتر وتصير شخصيته لك';
+  g.innerHTML=OPP.map((o,i)=>{const open=i===0||beaten(i),on=bag.me===i;
+   return `<div class="sk${on?' cur':''}"><div class="pv"><img src="${o.img.idle.src}" alt="" class="${open?'':'shut'}">${open?'':'<b>؟</b>'}</div><span>${open?o.n:'مقفلة'}</span>`+
+    (on?'<button class="mini on" disabled>شخصيتك ✓</button>':open?`<button class="mini wear" data-me="${i}">اختره</button>`:`<small>اهزم الخصم ${i+1}</small>`)+'</div>'}).join('')}
+ else{const bow=lockK==='bow',L=bow?ECON.bows:ECON.trails,own=bow?bag.bows:bag.own,eq=bow?bag.bow:bag.eq;
+  $('lockNote').textContent=bow?'القوس اللي بيدك وأنت ترمي':'لون سهمك وهو طاير على خصمك';
+  g.innerHTML=L.map(it=>{const o=own.includes(it.id),on=eq===it.id;
+   return `<div class="sk${on?' cur':''}"><div class="pv">${bow?bowSVG(it.col):arrSVG(it.col)}</div><span>${it.n}</span>`+
+    (on?'<button class="mini on" disabled>معك ✓</button>':o?`<button class="mini wear" data-it="${it.id}">استخدمه</button>`:`<button class="mini" data-it="${it.id}" ${canBuy(it)?'':'disabled'}>أنفق ${priceH(it)}</button>`)+'</div>'}).join('')}
+ walletUI()}
+$('lockG').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.me){bag.me=+b.dataset.me;tap();saveBag();return locker(true)}
+ const bow=lockK==='bow',L=bow?ECON.bows:ECON.trails,own=bow?bag.bows:bag.own,it=L.find(x=>x.id===b.dataset.it);if(!it)return;
+ if(!own.includes(it.id)){if(!buy(it))return;own.push(it.id);clink()}else tap();
+ if(bow)bag.bow=it.id;else bag.eq=it.id;saveBag();locker(true)};
+document.querySelectorAll('#lock .tabs button').forEach(b=>b.onclick=()=>{lockK=b.dataset.k;locker(true)});
+$('lockX').onclick=()=>locker(false);
+$('lockB').onclick=()=>locker(true);
+// a soft tap on every button, apart from the ones that make their own sound
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!b.closest('#lockG'))tap()},true);
 const today=()=>new Date().toDateString();
 function maybeDaily(){if(store.get('daily')===today()||!$('wel').hidden||!store.get('trained'))return;$('dailyN').innerHTML=`${coinI} ${ECON.daily}`;$('daily').hidden=false}
 $('dailyGo').onclick=()=>{store.set('daily',today());$('daily').hidden=true;earn(ECON.daily)};
@@ -427,7 +524,7 @@ function beginWait(){
 }
 const tip=()=>mode==='gyro'?'حرّك الجوال للتصويب، والمس الشاشة لترمي':'اسحب للتصويب، ولمسة سريعة ترمي';
 function signal(){
- S.st='aim';S.sigT=performance.now();drum();drum(.18);buzz(120);
+ S.st='aim';S.sigT=performance.now();drum();drum(.17,true);buzz(120);
  $('flash').style.transition='none';$('flash').style.opacity=.55;requestAnimationFrame(()=>{$('flash').style.transition='';$('flash').style.opacity=0});
  msg('ارمِ!','',true);setTimeout(()=>{if(S.st==='aim')msg('',S.game==='train'?tip():'')},650);
  const o=opp();S.aiAt=S.sigT+o.rt*1000*(.9+Math.random()*.2);S.cyc=S.sigT;S.first=true;S.dg.next=S.sigT+150+Math.random()*250;
@@ -439,7 +536,7 @@ function early(){S.st='hold';msg('لا تستعجل!','انتظر ضربة ال�
 function shoot(){
  if(S.st!=='aim'||performance.now()<S.nockUntil)return;
  if(mode==='gyro'&&!S.cal)return;
- const p=aimPt(),f=fig();whoosh();S.nockUntil=performance.now()+380;
+ const p=aimPt(),f=fig();twang();S.nockUntil=performance.now()+380;
  S.arrows.push({x0:W/2,y0:H+20,x:p.x,y:p.y,t:performance.now()});
  const dx=p.x-f.x,dy=p.y-f.y;
  let head,body;const net=S.game==='online';
@@ -449,7 +546,7 @@ function shoot(){
  if(net)wsend({t:'shot',hit:head?'head':body?'body':'miss'});
  setTimeout(()=>{if(S.st!=='aim')return;const now=performance.now();
   if(!head&&!body){S.pops.push({x:p.x,y:p.y,s:'طاش',c:'#fff3dc',t:now});if(S.game==='train')msg('','طاش! قرّب العلامة على الشاخص');return}
-  const d=head?HEAD:BODY;if(!net)S.ohp-=d;S.hits++;S.flinchT=now;S.aiAt+=250;thud();hpUI();
+  const d=head?HEAD:BODY;if(!net)S.ohp-=d;S.hits++;S.flinchT=now;S.aiAt+=250;thwack();hpUI();
   const hp0=is3d(opp())?R3D.at('Hips'):{x:0,y:0};S.stuck.push({x:dx/f.h,y:dy/f.h,hx:hp0.x,hy:hp0.y});S.pops.push({x:p.x,y:p.y,s:(head?'راس! ':'')+'-'+d,c:head?'#ffc861':'#fff3dc',t:now});
   if(!net&&S.ohp<=0){S.oppHit=true;S.st='done';msg('');const t=(now-S.sigT-150)/1000;setTimeout(()=>finish(true,Math.max(.1,t)),800)}
   else if(S.game==='train')msg('',head?'راس! كمّل عليه':'زين! كمّل، والراس يوجع أكثر')},150);
@@ -473,7 +570,7 @@ const E=(title,time,sub,btn,fn,o={})=>{$('eT').textContent=title;$('eTime').text
   d.onclick=()=>{d.disabled=true;showAd('reward',ok=>{d.disabled=false;if(!ok)return;d.hidden=true;S.adDue=false;earn(o.double);g.innerHTML=`+${num(o.double*2)} ${coinI}`+(o.gems?` · +${o.gems} ${gemI}`:'')})}}
  show('end')};
 function finish(win,t,why){
- msg('');hideHud();
+ msg('');hideHud();(win||S.game==='train'?winTune:loseTune)();
  const fmt=x=>x==null?'—':x.toFixed(2)+'ث';
  if(S.game==='train'){const gift=!store.get('trainGift');store.set('trained',true);if(gift){store.set('trainGift',true);earn(ECON.trainGift)}
   return E('جاهز للمبارزة!',fmt(t),'كل مبارزة لها دخول من الذهب، واللي يفوز ياخذ الضعف.','يلا نلعب',renderMenu,gift?{gain:`هدية التدريب +${ECON.trainGift} ${coinI}`}:{})}
@@ -560,7 +657,7 @@ function connect(first){
   if(S.game==='online'&&S.st!=='menu'){const back=S.netPaid?S.stake||ECON.online:0;S.netPaid=false;S.stake=0;if(back)earn(back);S.st='done';msg('');hideHud();E('انقطع الاتصال','',back?'رجّعنا لك ذهب الدخول. تأكد من النت وجرّب مرة ثانية':'تأكد من النت وجرّب مرة ثانية','القائمة',renderMenu)}
   else{onBusy(false);onStatus('ما قدرنا نشبك. جرّب مرة ثانية')}};
 }
-async function onStart(first){if(bag.c<ECON.online){onStatus('');$('on').hidden=true;shop(true,ECON.online);return}ac();startWind();onBusy(true);onStatus('نشبك على السيرفر…');mode=await initSensors();connect(first)}
+async function onStart(first){if(bag.c<ECON.online){onStatus('');$('on').hidden=true;shop(true,ECON.online);return}ac();startWind();onBusy(true);onStatus('نشبك على السيرفر…');mode=await initSensors();connect(Object.assign({skin:bag.me},first))}
 function onNet(m){const now=performance.now();
  if(m.t==='wait4')onStatus('ندوّر لك خصم…');
  else if(m.t==='code')onStatus(`رقم غرفتك ${m.code} — عطه صاحبك وانتظره`);
@@ -573,7 +670,7 @@ function onNet(m){const now=performance.now();
   if(m.by===me){S.ohp=m.hp[1-me];hpUI()}
   else{const hit=m.hit!=='miss';whoosh();S.inc.push({t:now,hit,side:Math.random()<.5?-1:1});
    setTimeout(()=>{S.hp=m.hp[me];hpUI();if(hit){S.hurtT=performance.now();if(S.st==='aim')knock();thud();buzz(80)}},230)}}
- else if(m.t==='end'){S.st='done';msg('');
+ else if(m.t==='end'){S.st='done';msg('');(m.win?winTune:loseTune)();
   if(m.why==='ko'){if(m.win)S.oppHit=true;else{S.dead=true;buzz([60,40,120])}}
   const st=S.stake||ECON.online;S.netPaid=false;S.stake=0;if(m.win)earn(winOf(st));
   setTimeout(()=>{if(S.game!=='online')return;hideHud();
@@ -695,7 +792,7 @@ function drawChars(t){const lineup=S.st==='menu'||S.st==='pan',now=performance.n
   if(sil){cx.fillStyle='#fff1d6';cx.font=`800 ${Math.round(h*.13)}px Tajawal`;cx.textAlign='center';cx.fillText('؟',x,y-h*.52)}}}
 function playerBow(p){const bx=W/2,by=H+H*.02,s=Math.min(W,H)*.42;cx.save();cx.translate(bx+(p.x-W/2)*.08,by);
  cx.lineCap='round';cx.strokeStyle=INK;cx.lineWidth=19;cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
- cx.strokeStyle='#8a4a22';cx.lineWidth=12;cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
+ cx.strokeStyle=bowCol();cx.lineWidth=12;cx.beginPath();cx.arc(0,-s*.25,s*.55,Math.PI*1.15,Math.PI*1.85);cx.stroke();
  cx.strokeStyle='rgba(255,243,220,.8)';cx.lineWidth=2;cx.beginPath();const a1=Math.PI*1.15,a2=Math.PI*1.85;cx.moveTo(Math.cos(a1)*s*.55,-s*.25+Math.sin(a1)*s*.55);cx.lineTo(0,-s*.02);cx.lineTo(Math.cos(a2)*s*.55,-s*.25+Math.sin(a2)*s*.55);cx.stroke();
  cx.fillStyle='#e3a06c';cx.strokeStyle=INK;cx.lineWidth=3;cx.beginPath();cx.ellipse(0,-s*.78,s*.07,s*.09,0,0,7);cx.fill();cx.stroke();cx.restore()}
 
@@ -705,7 +802,7 @@ function tick(){const now=performance.now(),t=now/1000;S.swayT=t;
   const held=!!S.downSince&&now-S.downSince>800;
   if(S.game!=='online'){if(held)beginWait()}
   else if(held!==downSent){downSent=held;wsend({t:'down',v:held});if(held)msg('ننتظر خصمك…','خلّ قوسك مرخي');else lower()}}
- else if(S.st==='wait'){if(isUp()&&(mode==='touch'||ori)){if(S.game==='online'){S.st='hold';wsend({t:'foul'})}else S.game==='train'?early():foul()}else{while(S.fakes.length&&now>=S.fakes[0]){S.fakes.shift();clink()}if(now>=S.sigAt)signal()}}
+ else if(S.st==='wait'){if(isUp()&&(mode==='touch'||ori)){if(S.game==='online'){S.st='hold';wsend({t:'foul'})}else S.game==='train'?early():foul()}else{while(S.fakes.length&&now>=S.fakes[0]){S.fakes.shift();tik()}if(now>=S.sigAt)signal()}}
  else if(S.st==='aim'){
   if(mode==='gyro'&&!S.cal&&ori&&pose().top>.6){const p=pose(),off=(Math.random()<.5?-1:1)*(4+Math.random()*5);S.cal={yaw:p.yaw+off,pitch:p.pitch+(Math.random()*6-3)}}
   if(S.game==='duel'&&now>=S.aiAt)oppShoot(now);
@@ -715,7 +812,7 @@ function tick(){const now=performance.now(),t=now/1000;S.swayT=t;
 setInterval(tick,16);
 function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t;
  if(!drag)S.cam+=(S.camT-S.cam)*(1-Math.exp(-dt*(S.st==='pan'?3.5:8)));
- if(windG)windG.gain.value=S.st==='menu'?.05:.025;
+ if(windG)windG.gain.value=S.st==='menu'?.03:.015;
  // a hit rocks the whole view for a moment
  const hk=(now-S.hurtT)/260;cx.save();if(hk<1&&!S.dead){const m=9*(1-hk);cx.translate((Math.random()*2-1)*m,(Math.random()*2-1)*m)}
  scene(t,dt);cx.restore();
@@ -736,6 +833,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,lastT?t-lastT:.016);lastT=t
  for(const p of S.pops){const k=(now-p.t)/850;cx.globalAlpha=1-k*k;cx.font='800 26px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(p.s,p.x+Math.cos(a*Math.PI/4)*2.5,p.y-30-k*34+Math.sin(a*Math.PI/4)*2.5);cx.fillStyle=p.c;cx.fillText(p.s,p.x,p.y-30-k*34)}cx.globalAlpha=1;
  if(S.st==='lower'||S.st==='wait'){const ok=isDown();const tx=ok?'القوس مرخي ✓':'…';cx.font='800 17px Tajawal';cx.fillStyle=INK;for(let a=0;a<8;a++)cx.fillText(tx,W/2+Math.cos(a*Math.PI/4)*2,H*.86+Math.sin(a*Math.PI/4)*2);cx.fillStyle=ok?'#ffc23d':'#fff1d6';cx.fillText(tx,W/2,H*.86)}
  requestAnimationFrame(frame)}
+$('aiSub').innerHTML=`خمسة خصوم · الدخول من ${coinI} ${ECON.fee[0]}`;$('onSub').innerHTML=`ادخل بـ ${coinI} ${ECON.online} واربح ${num(winOf(ECON.online))}`;
 walletUI();
 if(!store.get('trained')&&!store.get('seenWel'))welcome(true);
 S.page=unl();renderMenu();S.cam=S.camT;

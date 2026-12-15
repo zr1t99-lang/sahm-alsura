@@ -56,7 +56,7 @@ function leave(c){
  const g=c.g;if(g){clearTimeout(g.timer);const o=g.p[1-c.i];c.g=null;if(o&&o.g===g){o.g=null;send(o,{t:'left'})}}
 }
 function pair(a,b){
- const s0=Math.floor(Math.random()*5);let s1=Math.floor(Math.random()*4);if(s1>=s0)s1++;
+ const rs=()=>Math.floor(Math.random()*5),s0=a.skin!=null?a.skin:rs(),s1=b.skin!=null?b.skin:rs();
  const g={p:[a,b],skin:[s0,s1],ph:'ready',hp:[100,100],down:[false,false],last:[0,0],again:[false,false],timer:null,t0:0};
  a.g=b.g=g;a.i=0;b.i=1;
  g.p.forEach((c,i)=>send(c,{t:'match',you:i,skin:g.skin[1-i]}));
@@ -73,6 +73,8 @@ function end(g,winner,why){
 }
 function onMsg(c,m){
  const g=c.g;
+ // the character this player picked in the locker; the other player sees it
+ if(m.t==='find'||m.t==='make'||m.t==='join')c.skin=Number.isInteger(m.skin)&&m.skin>=0&&m.skin<5?m.skin:null;
  switch(m.t){
   case 'find':{leave(c);
    if(waiting&&waiting!==c&&clients.has(waiting)){const o=waiting;waiting=null;pair(o,c)}
