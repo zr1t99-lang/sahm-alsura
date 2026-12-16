@@ -8,6 +8,10 @@ const HEAD=50,BODY=34;
 
 const server=http.createServer((req,res)=>{
  if(req.url==='/health'){res.writeHead(200,{'content-type':'text/plain'});res.end('ok');return}
+ // the game's own files, so a local test of online play looks like the real site
+ const u=req.url.split('?')[0],ty={js:'text/javascript',webp:'image/webp',png:'image/png',glb:'model/gltf-binary',webmanifest:'application/manifest+json'}[u.split('.').pop()];
+ if(ty&&!u.includes('..')&&/^\/((assets|vendor|icons)\/[\w./-]+|look\.js|rival3d\.js|manifest\.webmanifest)$/.test(u)){
+  fs.readFile(path.join(__dirname,u),(e,d)=>{if(e){res.writeHead(404);res.end();return}res.writeHead(200,{'content-type':ty});res.end(d)});return}
  fs.readFile(path.join(__dirname,'index.html'),(e,d)=>{
   if(e){res.writeHead(500);res.end('error');return}
   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});res.end(d)});
@@ -56,10 +60,10 @@ function leave(c){
  const g=c.g;if(g){clearTimeout(g.timer);const o=g.p[1-c.i];c.g=null;if(o&&o.g===g){o.g=null;send(o,{t:'left'})}}
 }
 function pair(a,b){
- const rs=()=>Math.floor(Math.random()*5),s0=a.skin!=null?a.skin:rs(),s1=b.skin!=null?b.skin:rs();
+ const rs=()=>Math.floor(Math.random()*5),base=c=>{const i='abcde'.indexOf(((c.look||{}).sk||'')[0]||'-');return i<0?rs():i},s0=base(a),s1=base(b);
  const g={p:[a,b],skin:[s0,s1],ph:'ready',hp:[100,100],down:[false,false],last:[0,0],again:[false,false],timer:null,t0:0};
  a.g=b.g=g;a.i=0;b.i=1;
- g.p.forEach((c,i)=>send(c,{t:'match',you:i,skin:g.skin[1-i]}));
+ g.p.forEach((c,i)=>send(c,{t:'match',you:i,skin:g.skin[1-i],look:g.p[1-i].look||{}}));
 }
 const both=(g,m)=>g.p.forEach(c=>send(c,m));
 function startWait(g){
@@ -73,8 +77,8 @@ function end(g,winner,why){
 }
 function onMsg(c,m){
  const g=c.g;
- // the character this player picked in the locker; the other player sees it
- if(m.t==='find'||m.t==='make'||m.t==='join')c.skin=Number.isInteger(m.skin)&&m.skin>=0&&m.skin<5?m.skin:null;
+ // what this player wears (character and arrow); the other player sees it
+ if(m.t==='find'||m.t==='make'||m.t==='join'){const ok=v=>typeof v==='string'&&/^[a-z0-9]{1,10}$/.test(v)?v:null;c.look={sk:ok(m.sk),ar:ok(m.ar)}}
  switch(m.t){
   case 'find':{leave(c);
    if(waiting&&waiting!==c&&clients.has(waiting)){const o=waiting;waiting=null;pair(o,c)}

@@ -11,6 +11,7 @@ const T={reach:.35,grab:1.25,nock:1.55,low:1.9,draw:2.5,full:3.5,loose:3.72};
 const R={ready:false,canvas:null,VW,VH,FLOOR,TALL,T};window.R3D=R;
 
 const cv=document.createElement('canvas');R.canvas=cv;
+const U={uOn:{value:0},uT:{value:0},uC:{value:Array.from({length:5},()=>new THREE.Color())}};
 let renderer,scene,cam,root,mixer,act={},bones={},bow,string,arrow,outline,size=0;
 const v=new THREE.Vector3(),v2=new THREE.Vector3(),q=new THREE.Quaternion(),m4=new THREE.Matrix4();
 
@@ -25,6 +26,12 @@ function init(gltf){
   if(o.isBone)bones[o.name.replace(/^mixamorig:?/,'')]=o;
   if(o.isSkinnedMesh){o.frustumCulled=false;const map=o.material.map;
    o.material=new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide});
+   // skins: repaint him by brightness (dark → light) in fire, ice or gold, with a shine that sweeps up
+   o.material.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uOn,uT;uniform vec3 uC[5];').replace('#include <map_fragment>',`#include <map_fragment>
+    if(uOn>.5){float l=pow(dot(diffuseColor.rgb,vec3(.3,.59,.11)),.4545);
+     vec3 c=mix(uC[0],uC[1],smoothstep(0.,.2,l));c=mix(c,uC[2],smoothstep(.18,.42,l));c=mix(c,uC[3],smoothstep(.4,.66,l));c=mix(c,uC[4],smoothstep(.64,.95,l));
+     float b=fract((gl_FragCoord.y+gl_FragCoord.x*.5)*.0016-uT*.35);c+=uC[4]*.55*smoothstep(.06,0.,abs(b-.5));diffuseColor.rgb=c;}`)};
    // comic ink line: the same mesh again, pushed out along its normals and drawn inside-out
    const om=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
    om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(normal)*0.011;')};
@@ -59,6 +66,10 @@ function makeBow(){
  bones.LeftHand.add(bow);
  R.bow=bow;
 }
+
+const THEMES={fire:['#180608','#7a100c','#e0400e','#ff9a1e','#ffe878'],ice:['#0a1634','#265896','#68b2e2','#bee8fa','#ffffff'],gold:['#1e0c04','#84440a','#ce8616','#ffca40','#fff0a8']};
+let cur='';
+R.setTheme=function(n){if(n===cur)return;cur=n||'';const t=THEMES[n];U.uOn.value=t?1:0;if(t)t.forEach((c,i)=>U.uC.value[i].set(c))};
 
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const st={mode:'idle',w:{idle:1,shoot:0,hit:0,fall:0},shootT:T.draw,hitAt:-1e9,fallAt:0,idleT:0,last:0,yaw:0};
@@ -104,7 +115,7 @@ R.update=function(g){
 R.draw=function(cx,x,y,h,dpr){
  const ppu=h*.97/TALL,wpx=Math.round(VW*ppu*dpr),hpx=Math.round(VH*ppu*dpr);
  if(wpx!==cv.width||hpx!==cv.height){renderer.setSize(wpx,hpx,false)}
- renderer.render(scene,cam);
+ U.uT.value=performance.now()/1000%1000;renderer.render(scene,cam);
  cx.drawImage(cv,x-VW/2*ppu,y-(VH-FLOOR)*ppu,VW*ppu,VH*ppu);
 };
 // a bone's place on screen, in rival heights from the feet point (x right, y up)
