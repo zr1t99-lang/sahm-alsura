@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختر أصوات سهم السرى</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1810;--cream:#fff3dc;--gold:#ffc23d;--org:#e8742c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 Tajawal,sans-serif;color:var(--ink);background:var(--org) radial-gradient(circle at 50% 0,#ffb95e,#e0631f 70%);min-height:100vh;padding:0 14px 120px}
+header{text-align:center;padding:22px 0 6px;color:var(--cream)}
+h1{font:700 clamp(30px,8vw,44px)/1.1 "Reem Kufi",serif;margin:0;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 5px 0 var(--ink)}
+header p{margin:8px auto 0;max-width:34em;font-weight:800;text-shadow:0 2px 0 rgba(43,24,16,.6)}
+main{max-width:760px;margin:16px auto 0;display:grid;gap:14px}
+section{background:var(--cream);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px 14px}
+h2{font:700 22px/1.2 "Reem Kufi",serif;margin:0}
+section>p{margin:2px 0 10px;font-size:14px;opacity:.8}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.op{display:grid;justify-items:center;gap:4px;padding:10px 6px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink);min-height:96px;transition:transform .1s}
+.op:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.op b{font:800 26px/1 Tajawal,sans-serif}
+.op i{width:38px;height:38px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);display:grid;place-items:center;font-style:normal}
+.op i svg{width:16px;height:16px;fill:var(--ink);margin-inline-start:-2px}
+.op small{font-size:12px;font-weight:800;opacity:.75}
+.op.on{background:#8fe07a}
+.op.on small::before{content:"✓ اخترته · "}
+.op.play i{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.op.play i{animation:none}}
+footer{position:fixed;inset:auto 0 0 0;background:var(--ink);color:var(--cream);padding:12px 16px max(12px,env(safe-area-inset-bottom));text-align:center;font-weight:800;border-top:3px solid #000}
+footer span{color:var(--gold)}
+.op:focus-visible{outline:4px solid #1d6fd8;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>اختر الأصوات</h1>
+<p>كل صوت في اللعبة له 3 خيارات. اضغط على الخيار تسمعه، والأخير اللي تضغطه هو اختيارك. اختياراتك تنحفظ لحالها.</p>
+</header>
+<main id="list"></main>
+<footer id="sum"></footer>
+<script>
+{
+const U=id=>`https://assets.mixkit.co/active_storage/sfx/${id}/${id}-preview.mp3`;
+// every sound in the game, with three recorded choices
+const S=[
+['drum','الطبل','إشارة الرمي: تسمعه وترفع قوسك',[2780,562,563]],
+['fake','الطبلة الخدّاعة','ضربة خفيفة تخدعك قبل الطبل',[558,1061,2364]],
+['shot','رميتك','صوت قوسك والسهم يطلع',[2771,1491,2327]],
+['incoming','سهم الخصم','سهمه جاي عليك',[2767,1487,1489]],
+['hit','سهمك يصيبه','إذا صاب سهمك الخصم',[2769,2182,2153]],
+['hurt','سهمه يصيبك','إذا صابك الخصم',[2155,2198,2173]],
+['ko','الخصم يطيح','آخر ضربة وهو يطيح على الرمل',[2498,753,2768]],
+['coins','الذهب','لما يجيك ذهب أو تشتري',[1993,1999,2069]],
+['swish','الانتقال','بين الشاشات والخصوم',[1461,166,1474]],
+['tap','الأزرار','كل ضغطة زر',[2580,1109,2568]],
+['win','الفوز','لما تطيّح الخصم',[226,270,2489]],
+['lose','الخسارة','لما يطيّحك',[2042,2023,471]],
+['wind','الريح','صوت الصحراء ورا اللعب',[2495,2658,2488]]];
+const L='123',K='sahm_sfx_pick';
+let pick={};try{pick=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(pick))}catch(e){}};
+const play='<svg viewBox="0 0 16 16"><path d="M13 8 4 14V2z"/></svg>';
+document.getElementById('list').innerHTML=S.map(([k,n,d,ids])=>`<section><h2>${n}</h2><p>${d}</p><div class="ops">${ids.map((id,i)=>`<button class="op" data-k="${k}" data-i="${i}" data-id="${id}" aria-label="${n}، الخيار ${L[i]}"><i>${play}</i><b>${L[i]}</b><small>اسمع</small></button>`).join('')}</div></section>`).join('');
+const sum=()=>{const n=S.filter(s=>pick[s[0]]!=null).length;document.getElementById('sum').innerHTML=n<S.length?`اخترت <span>${n}</span> من ${S.length}`:'خلصت! أرسل لي هالسطر:<br><span>'+S.map(x=>x[1]+' '+(pick[x[0]]+1)).join('، ')+'</span>'};
+const mark=()=>{for(const b of document.querySelectorAll('.op'))b.classList.toggle('on',pick[b.dataset.k]==+b.dataset.i)};
+let cur=null,curB=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;
+ if(cur){cur.pause();curB&&curB.classList.remove('play')}
+ const a=new Audio(U(b.dataset.id));cur=a;curB=b;b.classList.add('play');
+ const stop=()=>b.classList.remove('play');a.onended=stop;a.onerror=stop;
+ // the desert wind is long: play a few seconds only
+ if(b.dataset.k==='wind')setTimeout(()=>{if(cur===a){a.pause();stop()}},6000);
+ a.play().catch(stop);
+ pick[b.dataset.k]=+b.dataset.i;save();mark();sum()});
+mark();sum();
+}
+</script>
+</body>
+</html>
