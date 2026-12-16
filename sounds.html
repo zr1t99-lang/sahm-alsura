@@ -39,7 +39,7 @@ footer span{color:var(--gold)}
 <body>
 <header>
 <h1>اختر الأصوات</h1>
-<p>5 خيارات جديدة. ما عرفت أي صوت تقصد بالجرس، فحطيت بدايل للاثنين: اختار في اللي تبي تغيّره بس. اضغط على الخيار تسمعه، والأخير اللي تضغطه هو اختيارك. اختياراتك تنحفظ لحالها.</p>
+<p>5 خيارات جديدة لصوت الأزرار. اضغط على الخيار تسمعه، والأخير اللي تضغطه هو اختيارك. اختياراتك تنحفظ لحالها.</p>
 </header>
 <main id="list"></main>
 <footer id="sum"></footer>
@@ -48,9 +48,8 @@ footer span{color:var(--gold)}
 const U=id=>`https://assets.mixkit.co/active_storage/sfx/${id}/${id}-preview.mp3`;
 // every sound in the game, with three recorded choices
 const S=[
-['fake','الطبلة الخدّاعة','الضربة الخفيفة اللي تخدعك قبل الطبل. اللي عندك الحين فيه رنّة مثل الجرس',[562,574,544,481,2167]],
-['coins','الذهب','إذا كان قصدك صوت الذهب، هذي بدايله',[2003,1939,3187,1989,2000]]];
-const L='12345',K='sahm_sfx_pick2';
+['tap','الأزرار','الصوت اللي يطلع كل ما تضغط زر',[2364,3005,2577,1117,2357]]];
+const L='12345',K='sahm_sfx_pick3';
 let pick={};try{pick=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(pick))}catch(e){}};
 const play='<svg viewBox="0 0 16 16"><path d="M13 8 4 14V2z"/></svg>';
